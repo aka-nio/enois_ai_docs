@@ -1,1 +1,17 @@
-# enois_ai_docs
+# Documentação de colaboração — ÉNóis
+
+Material de **estudo e colaboração comunitária** (NIO / Project Enois).  
+**Não é documentação oficial da [Rede-ENois](https://github.com/Rede-ENois).** Sintetizado a partir de repositórios públicos da Rede para apoiar onboarding e contribuição.
+
+Atualização de leitura: 29/11/2026 (America/Sao_Paulo).
+
+| Doc | Conteúdo |
+| --- | --- |
+| [modulos-e-ambiente-dev.md](./modulos-e-ambiente-dev.md) | Mapa dos repos, diagramas, setup local, gotchas |
+| [padroes-codigo-e-contribuicao.md](./padroes-codigo-e-contribuicao.md) | Estilo unificado: lint, testes, commits, PR, IA, selos |
+| [arquitetura-e-design-patterns.md](./arquitetura-e-design-patterns.md) | Hexagonal, outbox, idempotência, concorrência, encaixe front/DS |
+| [contrato-api.md](./contrato-api.md) | Cookies/CSRF/origem/erros/idempotência; OpenAPI real; docs mortas |
+| [design-system-contrato.md](./design-system-contrato.md) | Camadas do pacote, consumo, semver, GitHub Packages |
+| [gitflow-e-ambientes.md](./gitflow-e-ambientes.md) | Branches qa→main, Harbor/Portainer, sondas |
+
+Lacunas e “desconhecido” ficam marcados nos próprios docs. Preferir código + AGENTS/CONTRIBUTING dos repos quando houver divergência de data.
