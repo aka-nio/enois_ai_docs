@@ -13,5 +13,7 @@ Atualização de leitura: 29/11/2026 (America/Sao_Paulo).
 | [contrato-api.md](./contrato-api.md) | Cookies/CSRF/origem/erros/idempotência; OpenAPI real; docs mortas |
 | [design-system-contrato.md](./design-system-contrato.md) | Camadas do pacote, consumo, semver, GitHub Packages |
 | [gitflow-e-ambientes.md](./gitflow-e-ambientes.md) | Branches qa→main, Harbor/Portainer, sondas |
+| [sistema-pagamento.md](./sistema-pagamento.md) | Doações Pix, estados, validação sem webhook, selo Apoiador |
+| [tag-contribuinte.md](./tag-contribuinte.md) | Tag Contribuinte (GitHub); distinção do selo pós-pagamento |
 
 Lacunas e “desconhecido” ficam marcados nos próprios docs. Preferir código + AGENTS/CONTRIBUTING dos repos quando houver divergência de data.
