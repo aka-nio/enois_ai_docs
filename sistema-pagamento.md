@@ -111,6 +111,21 @@ Regras de prova:
 
 Códigos de erro úteis: `DONATION_AMOUNT_REQUIRED`, `DONATION_AMOUNT_OUT_OF_RANGE`, `DONATION_NOT_FOUND`, `DONATION_ALREADY_DECIDED`, `DONATION_PROOF_MULTIPLE`, `DONATION_STATEMENT_*`, `SUPPORTER_SEAL_ALREADY_GRANTED`, `SUPPORTER_ALREADY_CONFIRMED`, `REASON_REQUIRED`, `USER_NOT_FOUND`.
 
+## Formato do comprovante (sem OCR / upload de imagem)
+
+**Não há** serviço de OCR nem upload de JPEG/PNG/PDF no fluxo de doações.
+
+| Pergunta | Resposta no código |
+| --- | --- |
+| Formatos aceitos | **Texto** colado (JSON string `comprovante`, até 20 000 caracteres). UI: `Textarea` em `DoacaoPessoalCard` |
+| JPEG / PNG | **Não** — nenhum `input type=file` / multipart em `/apoiar` ou `POST /doacoes/{id}/comprovante` |
+| PDF | **Não** no módulo `doacoes` |
+| O que é “extraído” | Parser local `ComprovanteTexto` / `PixStatement` / `EndToEndId`: **valor** (`amountCents`), **ID(s) fim a fim**, data opcional (`dd/MM/yyyy`). Texto **não** é gravado |
+| Endpoint | `POST /doacoes/{id}/comprovante` com `{ "comprovante": "…" }` — sessão obrigatória |
+| Admin | Mesma ideia: `POST /admin/doacoes/conferir` com `{ "texto": "…" }` (extrato colado) |
+
+Fora de doações (não usado no selo Apoiador): `ResumeImportService` em `POST /me/import/resume` aceita **PDF com texto** (PDFBox) ou `.txt`/`.md` — **não** JPEG/PNG; PDF escaneado (só imagem) falha com orientação para reexportar com texto. PdfBox no módulo `media` renderiza páginas para moderação/portfólio, não extrai comprovante.
+
 ## Falha e “retry”
 
 | Situação | Comportamento no código |
