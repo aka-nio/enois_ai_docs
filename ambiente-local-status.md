@@ -1,6 +1,6 @@
 # Ambiente local — status (Mac mini Bruno)
 
-Atualizado: **30/11/2026 10:08 America/Sao_Paulo** (auditoria conformidade README/CONTRIBUTING).  
+Atualizado: **30/11/2026 10:17 America/Sao_Paulo** (caminho oficial com `NODE_AUTH_TOKEN` / `read:packages`).  
 Máquina: self-hosted worker · workspace `/Users/nio/projs/asddia/Enois`.
 
 ## Clones (absolutos)
@@ -16,76 +16,54 @@ Máquina: self-hosted worker · workspace `/Users/nio/projs/asddia/Enois`.
 
 ## Veredito de conformidade
 
-| Passo oficial (README / CONTRIBUTING front + bugfixing doc) | Status |
+| Passo oficial (README / CONTRIBUTING) | Status |
 | --- | --- |
-| Backend `:8081` + `--server.servlet.context-path=/api` | **OK** — health/version UP |
-| `BACKEND_TARGET=http://localhost:8081 npm run dev` | **Bloqueado** — front sem DS oficial instalado |
-| `export NODE_AUTH_TOKEN=…` + `npm install` com `.npmrc` GitHub Packages | **FALHA** — `E401` sem token/`read:packages` |
-| Smoke home + proxy Vite→API | **Não** (front parado após remoção do workaround) |
+| `NODE_AUTH_TOKEN` / `read:packages` + `.npmrc` GitHub Packages | **OK** — `gh` com `read:packages`; probe packages HTTP 200 |
+| `npm install` (DS de `npm.pkg.github.com`) | **OK** — `@rede-enois/design-system@0.48.5` |
+| Backend `:8081` + `--server.servlet.context-path=/api` | **OK** |
+| `BACKEND_TARGET=http://localhost:8081 npm run dev` | **OK** — Vite `:8080` |
+| Smoke home + proxy `/api` | **OK** |
 
-**Veredito: NÃO CONFORME** até NIO fornecer `NODE_AUTH_TOKEN` com scope `read:packages`.
-
-Workaround anterior (`file:…tgz` + `.npmrc` placeholder) foi **revertido** (`git checkout` em front/DS). Repos limpos; `node_modules/@rede-enois` removido de propósito.
+**Veredito: CONFORME** com o caminho oficial da Rede (sem tarball/`file:`).
 
 ## O que está rodando agora
 
-| Serviço | URL | Estado |
+| Serviço | URL | Notas |
 | --- | --- | --- |
-| Backend (H2, `context-path=/api`) | `http://localhost:8081` | **UP** — smoke OK |
-| Frontend Vite | `http://localhost:8080/` | **parado** (aguarda install oficial) |
+| Backend (H2, `context-path=/api`) | `http://localhost:8081` | `./mvnw spring-boot:run` + args |
+| Frontend (Vite) | `http://localhost:8080/` | `BACKEND_TARGET=http://localhost:8081 npm run dev` |
 
-Smoke backend (30/11/2026 ~10:08 America/Sao_Paulo):
+### Smoke (30/11/2026 ~10:17 America/Sao_Paulo)
 
-- `GET http://localhost:8081/api/actuator/health` → `{"status":"UP"}`
-- `GET http://localhost:8081/api/version` → `0.0.1-SNAPSHOT` / `UP`
+- `GET http://localhost:8081/api/actuator/health` → **200** `UP`
+- `GET http://localhost:8081/api/version` → **200** `0.0.1-SNAPSHOT` / `UP`
+- `GET http://localhost:8080/` → **200** (HTML pt-BR)
+- `GET http://localhost:8080/api/actuator/health` → **200** `UP` (proxy Vite → backend)
 
-## Prova do bloqueio oficial
-
-```text
-npm install @rede-enois/design-system@^0.48.5
-→ npm error code E401
-→ 401 Unauthorized - GET https://npm.pkg.github.com/@rede-enois%2fdesign-system
-→ unauthenticated: User cannot be authenticated with the token provided.
-```
-
-`gh` atual (`aka-nio`): scopes `admin:public_key`, `gist`, `read:org`, `repo`, `workflow` — **sem `read:packages`**. `NODE_AUTH_TOKEN` unset no ambiente.
-
-## Pedido a NIO (obrigatório para conformidade)
-
-Não inventar secret. Precisamos de um destes:
-
-1. **PAT** (classic ou fine-grained) com `read:packages`, exportado no Mac mini:
-   ```bash
-   export NODE_AUTH_TOKEN=<PAT>   # nunca commitar; preferir shell profile / secret do host
-   ```
-2. Ou refresh do `gh` com o scope e reuso do token:
-   ```bash
-   gh auth refresh -h github.com -s read:packages   # device flow no browser
-   export NODE_AUTH_TOKEN="$(gh auth token)"
-   ```
-
-Depois, caminho oficial:
+## Como (re)iniciar
 
 ```bash
-cd /Users/nio/projs/asddia/Enois/enois-frontend
-npm install
-BACKEND_TARGET=http://localhost:8081 npm run dev
-```
-
-Backend (se cair):
-
-```bash
+export NODE_AUTH_TOKEN="$(gh auth token)"   # ou PAT com read:packages
 export PATH="/opt/homebrew/opt/openjdk@25/bin:$PATH"
 export JAVA_HOME="/opt/homebrew/opt/openjdk@25"
+
+# backend
 cd /Users/nio/projs/asddia/Enois/enois-backend
 ./mvnw spring-boot:run \
   -Dspring-boot.run.arguments="--server.port=8081 --server.servlet.context-path=/api"
+
+# front
+cd /Users/nio/projs/asddia/Enois/enois-frontend
+npm install
+BACKEND_TARGET=http://localhost:8081 npm run dev
 ```
 
 ## Runtime
 
 - **JDK:** Homebrew `openjdk@25` (`/opt/homebrew/opt/openjdk@25`) — sem sudo
 - **Node:** v24.15.0
-- **sudo:** não necessário para este fluxo
+- **Auth packages:** via `gh auth token` (scope inclui `read:packages`); não commitar o valor
+
+Nota: `package-lock.json` do front pode aparecer modificado após o install local; **não** abrir PR Rede-ENois por isso.
 
 Issues/PRs Rede-ENois: não abertos.
