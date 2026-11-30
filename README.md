@@ -8,6 +8,7 @@ Atualização de leitura: 29/11/2026 (America/Sao_Paulo).
 | Doc | Conteúdo |
 | --- | --- |
 | [modulos-e-ambiente-dev.md](./modulos-e-ambiente-dev.md) | Mapa dos repos, diagramas, setup local, gotchas |
+| [ambiente-dev-bugfixing.md](./ambiente-dev-bugfixing.md) | Setup local focado em bugfixing/testes + checklist QA |
 | [padroes-codigo-e-contribuicao.md](./padroes-codigo-e-contribuicao.md) | Estilo unificado: lint, testes, commits, PR, IA, selos |
 | [arquitetura-e-design-patterns.md](./arquitetura-e-design-patterns.md) | Hexagonal, outbox, idempotência, concorrência, encaixe front/DS |
 | [contrato-api.md](./contrato-api.md) | Cookies/CSRF/origem/erros/idempotência; OpenAPI real; docs mortas |
