@@ -269,8 +269,11 @@ Ver diagramas 1, 2 e 5 acima. Resumo:
 2. Front:
 
 ```bash
-export NODE_AUTH_TOKEN=…   # PAT read:packages ou gh auth token
+# igual README/CONTRIBUTING do enois-frontend (placeholder — trocar pelo token real)
+export NODE_AUTH_TOKEN=ghp_your_token
 npm install
+npm run dev
+# apontando para API local:
 BACKEND_TARGET=http://localhost:8081 npm run dev
 ```
 

@@ -68,16 +68,20 @@ curl -i http://localhost:8081/version
 
 O proxy Vite encaminha o path **inteiro** `/api/...`. O Spring local precisa do mesmo prefixo.
 
+Caminho alinhado ao README/CONTRIBUTING do [enois-frontend](https://github.com/Rede-ENois/enois-frontend) (placeholder `ghp_your_token` — **não** inventar token; PAT com `read:packages` ou `gh auth token` após `gh auth refresh -s read:packages`):
+
 ```bash
-# terminal 1 — backend
+# terminal 1 — backend (README front: context-path para casar com o proxy)
 cd enois-backend
 ./mvnw spring-boot:run \
   -Dspring-boot.run.arguments="--server.port=8081 --server.servlet.context-path=/api"
 
 # terminal 2 — frontend
 cd enois-frontend
-export NODE_AUTH_TOKEN=…   # read:packages
+export NODE_AUTH_TOKEN=ghp_your_token
 npm install
+npm run dev
+# com API local:
 BACKEND_TARGET=http://localhost:8081 npm run dev
 ```
 

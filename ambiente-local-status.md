@@ -1,6 +1,6 @@
 # Ambiente local — status (Mac mini Bruno)
 
-Atualizado: **29/11/2026 22:20 America/Sao_Paulo** (ENO-7).  
+Atualizado: **29/11/2026 23:24 America/Sao_Paulo** (ENO-8 alinhamento CONTRIBUTING/README).  
 Máquina: self-hosted worker · workspace `/Users/nio/projs/asddia/Enois`.
 
 ## Clones (absolutos)
@@ -34,18 +34,49 @@ Máquina: self-hosted worker · workspace `/Users/nio/projs/asddia/Enois`.
 - **Node:** v24.15.0
 - Log backend: `/tmp/enois-backend.log` (também no terminal do agent)
 
-## Workarounds locais (não commitados / não PR)
+## Caminho oficial (README / CONTRIBUTING do front)
 
-Sem `NODE_AUTH_TOKEN`, o install oficial do front falha com **E401** no `@rede-enois/design-system` (GitHub Packages). Para destravar:
+Fonte: [enois-frontend README — Como rodar localmente](https://github.com/Rede-ENois/enois-frontend/blob/qa/README.md) e `CONTRIBUTING.md`. **Preferir sempre este caminho.** Não inventar token; usar PAT/`gh auth token` com `read:packages`.
+
+```bash
+export NODE_AUTH_TOKEN=ghp_your_token   # placeholder — trocar pelo token real; nunca commitar
+npm install
+npm run dev
+```
+
+Com API local:
+
+```bash
+# backend
+./mvnw spring-boot:run -Dspring-boot.run.arguments="--server.port=8081 --server.servlet.context-path=/api"
+
+# front
+BACKEND_TARGET=http://localhost:8081 npm run dev
+```
+
+## Conformidade deste bring-up (honesto)
+
+| Passo oficial | Feito no Mac mini? |
+| --- | --- |
+| Backend `:8081` + `context-path=/api` | **Sim** |
+| `BACKEND_TARGET=http://localhost:8081 npm run dev` | **Sim** (depois do install) |
+| `export NODE_AUTH_TOKEN=…` + `npm install` com `.npmrc` oficial (GitHub Packages) | **Não** — `gh` sem scope `read:packages`; install oficial deu **E401** |
+| Smoke health/version + HTML + proxy | **Sim** |
+
+**Veredito:** stack sobe e responde, mas o **install do front não seguiu o guia oficial** — usou paliativo local (abaixo). Até existir `NODE_AUTH_TOKEN`, o ambiente **não está em conformidade** com README/CONTRIBUTING do front.
+
+## Workarounds locais usados (não oficiais; não commitados / não PR)
+
+Só porque faltou `NODE_AUTH_TOKEN`:
 
 1. DS local: `npm version 0.48.5 --no-git-tag-version` + `npm run build` + `npm pack` → `rede-enois-design-system-0.48.5.tgz`
 2. Front: `package.json` aponta DS para `file:../enois-design-system/rede-enois-design-system-0.48.5.tgz`
 3. Front: `.npmrc` original guardado em `.npmrc.github-packages`; `.npmrc` atual é placeholder sem registry GitHub
 
-**Restaurar fluxo oficial quando o token existir:**
+**Restaurar o caminho oficial quando o token existir:**
 
 ```bash
-export NODE_AUTH_TOKEN=…   # PAT com read:packages
+export NODE_AUTH_TOKEN=ghp_your_token   # ou: export NODE_AUTH_TOKEN="$(gh auth token)" após refresh -s read:packages
 cd /Users/nio/projs/asddia/Enois/enois-frontend
 git checkout -- package.json package-lock.json .npmrc
 cp .npmrc.github-packages .npmrc   # se .npmrc ainda estiver sujo

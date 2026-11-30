@@ -71,7 +71,13 @@ Regra de ouro: **nada entra em produção sem passar por QA.** Fluxo: **feature 
 6. PR **`qa` → `main`**: **só mantenedores**; agentes/contribuidores não abrem essa PR.
 7. Hotfix: branch de `main` → PR para `main` → depois PR do hotfix → `qa` (obrigatório).
 
-Nota: o CONTRIBUTING do front tem um trecho “a partir de `main`” e outro pedindo `upstream/qa`. **Autoritativo (AGENTS + GITFLOW):** partir de `origin/qa` / `upstream/qa`.
+**Desalinhamento no CONTRIBUTING do front (fato):** o passo 3 do “Fluxo via fork” mostra
+
+```bash
+git fetch upstream && git checkout -b feat/minha-mudanca upstream/main
+```
+
+e, no parágrafo seguinte, manda partir sempre de `upstream/qa`. **Autoritativo para agentes e para este guia:** `AGENTS.md` + GITFLOW → branch a partir de `origin/qa` / `upstream/qa` (nunca de `main` no fluxo normal; nunca empilhar em feature não mergeada).
 
 ### Comandos típicos (clone direto)
 
@@ -92,6 +98,12 @@ git fetch upstream
 git switch -c feat/minha-coisa upstream/qa
 # … push no fork; PR do fork → Rede-ENois/... base qa
 ```
+
+O CONTRIBUTING do front documenta **contribuição via fork** como caminho padrão externo. Clone com write access (mantenedor/agente) usa o bloco “clone direto” acima.
+
+**Rodar o front localmente** (token + proxy) não é escopo deste doc — ver [ambiente-dev-bugfixing.md](./ambiente-dev-bugfixing.md) / [modulos-e-ambiente-dev.md](./modulos-e-ambiente-dev.md); fonte: README + CONTRIBUTING do [enois-frontend](https://github.com/Rede-ENois/enois-frontend) (`export NODE_AUTH_TOKEN=…`, `npm install`, `npm run dev`, `BACKEND_TARGET` + backend com `context-path=/api`).
+
+**Worktree:** CONTRIBUTING/AGENTS do front pedem worktree próprio se outra pessoa/agente compartilha a cópia (`npm install`/build em paralelo na mesma árvore corrompe).
 
 ## PR, CI e proibições
 
@@ -122,6 +134,20 @@ Documentado nos `AGENTS.md` (e alinhado ao GITFLOW):
 - **Não** adicionar `Co-authored-by: Cursor` / `cursoragent` / trailers Cursor no commit.
 
 IA: marcar o checkbox do template; **nunca** `Co-authored-by: Cursor`, `cursoragent`, nem qualquer trailer de bot Cursor / “Generated with” no commit (regra NIO para `aka-nio/enois_ai_docs` e clones Rede-ENois).
+
+
+## Alinhamento com CONTRIBUTING (por repo)
+
+| Tópico | Nosso doc | Fonte | Gap? |
+| --- | --- | --- | --- |
+| Base da branch = `qa`; PR → `qa` | Sim | Backend GITFLOW; Front/DS AGENTS + CONTRIBUTING (parágrafo qa) | Front CONTRIBUTING ainda mostra comando `upstream/main` — ver nota acima |
+| Prefixos `feat/` `fix/` `chore/` `refactor/` | Sim | Front CONTRIBUTING; DS/Backend equivalentes | — |
+| Issue com plano + PR referencia issue | Sim | Seis regras de PR nos três CONTRIBUTING | — |
+| Templates issue `bug` / `enhancement` | Front + backend | `.github/ISSUE_TEMPLATE/` | DS **sem** ISSUE_TEMPLATE no clone |
+| Templates PR front `feature`/`fix`/`chore` | Sim | Front CONTRIBUTING | — |
+| Sem push `qa`/`main`; sem merge por agente | Sim | AGENTS | — |
+| Fork como caminho externo (front) | Comandos “fork” | Front CONTRIBUTING § Fluxo via fork | Destacamos clone direto primeiro (uso com write access) |
+| `NODE_AUTH_TOKEN` / `BACKEND_TARGET` | Só ponteiro | Front CONTRIBUTING + README | Detalhe nos docs de ambiente |
 
 ## Exemplos curtos
 
