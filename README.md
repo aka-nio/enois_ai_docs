@@ -18,6 +18,7 @@ Atualização de leitura: 29/11/2026 (America/Sao_Paulo).
 | [design-system-componentes.md](./design-system-componentes.md) | Catálogo de exports ui/patterns/domain + do/don't |
 | [design-system-uso-frontend.md](./design-system-uso-frontend.md) | Como o enois-frontend importa e compõe o DS |
 | [gitflow-e-ambientes.md](./gitflow-e-ambientes.md) | Branches qa→main, Harbor/Portainer, sondas |
+| [fluxo-issues-e-branches.md](./fluxo-issues-e-branches.md) | Abrir issues/features, labels, naming de branch, PR/CI, proibições |
 | [sistema-pagamento.md](./sistema-pagamento.md) | Doações Pix, estados, validação sem webhook, selo Apoiador |
 | [tag-contribuinte.md](./tag-contribuinte.md) | Tag Contribuinte (GitHub); distinção do selo pós-pagamento |
 

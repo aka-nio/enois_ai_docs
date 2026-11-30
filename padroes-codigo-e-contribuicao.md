@@ -1,6 +1,6 @@
 # Padrões de código e contribuição — Rede ÉNóis
 
-Síntese dos `CONTRIBUTING.md` + `AGENTS.md` de [enois-backend](https://github.com/Rede-ENois/enois-backend), [enois-frontend](https://github.com/Rede-ENois/enois-frontend) e [enois-design-system](https://github.com/Rede-ENois/enois-design-system). Fonte lida em 29/11/2026 (America/Sao_Paulo). Setup local: [modulos-e-ambiente-dev.md](./modulos-e-ambiente-dev.md). Branches: [gitflow-e-ambientes.md](./gitflow-e-ambientes.md).
+Síntese dos `CONTRIBUTING.md` + `AGENTS.md` de [enois-backend](https://github.com/Rede-ENois/enois-backend), [enois-frontend](https://github.com/Rede-ENois/enois-frontend) e [enois-design-system](https://github.com/Rede-ENois/enois-design-system). Fonte lida em 29/11/2026 (America/Sao_Paulo). Setup local: [modulos-e-ambiente-dev.md](./modulos-e-ambiente-dev.md). Branches: [gitflow-e-ambientes.md](./gitflow-e-ambientes.md). Issues/branches: [fluxo-issues-e-branches.md](./fluxo-issues-e-branches.md).
 
 ## Princípios comuns (casa)
 
@@ -8,7 +8,7 @@ Síntese dos `CONTRIBUTING.md` + `AGENTS.md` de [enois-backend](https://github.c
 2. **Issue com plano** — PR referencia origem rastreável; trabalho sem origem não entra.
 3. **Prova, não promessa** — teste/lint/build executados; descreva na PR o que rodou e o que viu na tela.
 4. **Zero slop** — sem comentário narrando o óbvio, sem scaffolding em massa, sem dependência nova sem justificativa, sem refatoração “já que eu estava aqui”.
-5. **IA ok com regras** — marque o checkbox do template; sem `Co-Authored-By` / “Generated with”; quem submete responde por cada linha; merge exige aprovação de quem não empurrou.
+5. **IA ok com regras** — marque o checkbox do template; **nunca** acrescente `Co-authored-by: Cursor` / `cursoragent` / trailers de bot Cursor (nem “Generated with”); quem submete responde por cada linha; merge exige aprovação de quem não empurrou. (Regra NIO também em `aka-nio/enois_ai_docs`.)
 6. **Segurança pública** — commit/PR dizem *o que* mudou, nunca *como* uma falha foi corrigida; sem segredo, PII ou `.env` preenchido.
 7. **Design system é contrato** — ver [design-system-contrato.md](./design-system-contrato.md).
 8. **Autorização no backend** — a tela pede; o servidor decide (limites, propriedade, permissão).
