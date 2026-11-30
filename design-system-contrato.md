@@ -2,6 +2,10 @@
 
 Pacote `@rede-enois/design-system` ([enois-design-system](https://github.com/Rede-ENois/enois-design-system)), consumido por [enois-frontend](https://github.com/Rede-ENois/enois-frontend). Lido em 29/11/2026 (America/Sao_Paulo). Estilo: [padroes-codigo-e-contribuicao.md](./padroes-codigo-e-contribuicao.md). Setup npm: [modulos-e-ambiente-dev.md](./modulos-e-ambiente-dev.md).
 
+Catálogo (camadas/theming): [design-system-catalogo.md](./design-system-catalogo.md).  
+Componentes exportados: [design-system-componentes.md](./design-system-componentes.md).  
+Uso concreto no front: [design-system-uso-frontend.md](./design-system-uso-frontend.md).
+
 ## Papel
 
 > O DS **desenha**; o front **orquestra**.
