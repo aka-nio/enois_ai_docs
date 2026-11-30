@@ -93,7 +93,7 @@ Abrir a URL que o Vite imprimir (README: tipicamente `http://localhost:8080`). S
 | `BACKEND_TARGET` | `http://localhost:8081` (**sem** sufixo `/api`) |
 | Front `VITE_API_BACKEND` (dev) | `/api` (relativo; proxy) |
 | DB | H2 (dev) — não precisa MariaDB para o fluxo feliz |
-| Mailpit (**obrigatório** p/ signup/verify) | Só o serviço `mailpit` (não precisa subir o container `rede` se o Spring já roda no host): `docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d mailpit` → UI `http://localhost:8025`, SMTP `localhost:1025`. Backend no host deve apontar mail para isso (`--spring.mail.host=localhost --spring.mail.port=1025` + auth/STARTTLS off). Sem Mailpit o link de confirmação não aparece e o login fica em `EMAIL_NOT_VERIFIED` |
+| Mailpit (**obrigatório** p/ signup/verify) | Só o serviço `mailpit`: `docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d mailpit` → UI `http://localhost:8025`, SMTP `localhost:1025`. Backend no host: `--spring.mail.host=localhost --spring.mail.port=1025` + auth/STARTTLS off, **mas** `--spring.mail.username=suporte@enois.ia.br` (ou outro From válido — `EmailService` usa o username como From; vazio → `Illegal address` / `emailSent=false` / Mailpit vazio). Também `--rede.frontend.url=http://localhost:8080` para o link do e-mail. |
 
 ### 3.3 Gotchas que geram “falso bug”
 
