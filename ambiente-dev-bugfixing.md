@@ -101,7 +101,7 @@ Abrir a URL que o Vite imprimir (README: tipicamente `http://localhost:8080`). S
 2. **`BACKEND_TARGET=…/api`** → path duplicado `/api/api/...`.
 3. **`npm install` sem `NODE_AUTH_TOKEN`** → `E401`.
 4. **Abrir por IP da LAN** (`http://192.168…`) com cookies Secure → sessão “some”; preferir `localhost` + profile `dev`.
-5. **Porta Vite vs allowlist:** README fala `:8080`; `application-dev` confia em `:5173`. Origin/`X-Client-Origin` “errada” → `ORIGIN_NOT_ALLOWED` / CORS. Ajuste `CORS_ALLOWED_ORIGINS` / `REDE_TRUSTED_ORIGINS` ou a porta do Vite.
+5. **Porta Vite vs allowlist:** README fala `:8080`; o default antigo de `application-dev` só listava `:5173`. Origin/`X-Client-Origin` `http://localhost:8080` → `403 ORIGIN_NOT_ALLOWED` (“Cadastre a origem… em /developers/origins”). **Chicken-egg:** `POST /developers/origins` exige sessão — sem conta não dá para cadastrar a origem. Em local, liberar via allowlist (`rede.cors.allowed-origins` / `rede.origins.trusted` / env `CORS_ALLOWED_ORIGINS` + `REDE_TRUSTED_ORIGINS`), incluindo `http://localhost:8080`. Sem isso o signup pela UI em `:8080` falha antes do captcha/e-mail.
 6. **Proxy default sem `BACKEND_TARGET`** aponta para `https://enois.ia.br` — útil só para UI de leitura; **não** use para mutações/testes destrutivos em produção.
 
 Contrato de sessão/headers: [contrato-api.md](./contrato-api.md).
