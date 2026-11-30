@@ -18,7 +18,7 @@ Lacunas marcadas como **desconhecido**. Não inventar secrets nem apontar mutaç
 | **Node ≥ 22.12** + npm | Frontend (engines do `package.json`) |
 | **Git** | Clonar; contribuição parte de `qa` (não de `main`) |
 | **`NODE_AUTH_TOKEN`** | PAT GitHub com `read:packages` (ou `gh auth token` após `gh auth refresh -s read:packages`). Sem isso: `E401` no `@rede-enois/design-system` |
-| Docker (opcional) | MariaDB (`hml`), Mailpit (SMTP fake) |
+| Docker | **Mailpit obrigatório** para testar cadastro / confirmação de e-mail (UI `:8025`, SMTP `:1025`). MariaDB (`hml`) continua opcional |
 | Go / Kof (opcional) | Só se o bug envolver Api-gateway ou CLI |
 
 Sem token npm não dá para instalar o front. Sem JDK 25 o backend não sobe. Credenciais de QA/prod **não** entram neste fluxo.
@@ -93,7 +93,7 @@ Abrir a URL que o Vite imprimir (README: tipicamente `http://localhost:8080`). S
 | `BACKEND_TARGET` | `http://localhost:8081` (**sem** sufixo `/api`) |
 | Front `VITE_API_BACKEND` (dev) | `/api` (relativo; proxy) |
 | DB | H2 (dev) — não precisa MariaDB para o fluxo feliz |
-| Mailpit (opcional) | `docker compose -f docker-compose.yml -f docker-compose.dev.yml up` → UI `:8025` |
+| Mailpit (**obrigatório** p/ signup/verify) | Só o serviço `mailpit` (não precisa subir o container `rede` se o Spring já roda no host): `docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d mailpit` → UI `http://localhost:8025`, SMTP `localhost:1025`. Backend no host deve apontar mail para isso (`--spring.mail.host=localhost --spring.mail.port=1025` + auth/STARTTLS off). Sem Mailpit o link de confirmação não aparece e o login fica em `EMAIL_NOT_VERIFIED` |
 
 ### 3.3 Gotchas que geram “falso bug”
 
@@ -147,6 +147,7 @@ Use ambiente **local (H2)** ou **QA** — nunca produção para escrita. Em QA, 
 
 ### 5.1 Auth, cookies e CSRF
 
+- [ ] **Mailpit ON** (`http://localhost:8025`) antes do cadastro — abrir o e-mail e usar o link de verify.
 - [ ] Cadastro → tela “Confirme seu e-mail” (sem sessão até o link).
 - [ ] Login de conta pendente → `403 EMAIL_NOT_VERIFIED` + reenvio.
 - [ ] Login OK → cookies `enois_session` / `enois_refresh` HttpOnly; **nada** de token em `localStorage`.
