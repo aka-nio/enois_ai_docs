@@ -2,9 +2,9 @@
 
 Como [enois-frontend](https://github.com/Rede-ENois/enois-frontend) consome `@rede-enois/design-system`.
 
-Leitura: 29/11/2026 (America/Sao_Paulo).  
-Front SHA `8ffb672a52cea497375b1a6757465716e5f7fc5a`; dep `package.json`: **`@rede-enois/design-system`: `^0.48.4`**.  
-DS tip lido em paralelo: `73397436005c44a8eeef9acf10f845d9c3c7ead0` (v0.48.5).
+Leitura: 10/12/2026 (America/Sao_Paulo).  
+Front tip `1193dbfc0abb70359c9a56c6863010f8bf13868d`; dep `package.json`: **`@rede-enois/design-system`: `^0.49.8`**.  
+DS tip lido em paralelo: `f4a0fb80abbb236ddbfaa3c110aa08b914149201` (v**0.49.8**).
 
 Catálogo: [design-system-catalogo.md](./design-system-catalogo.md) · Componentes: [design-system-componentes.md](./design-system-componentes.md) · Contrato: [design-system-contrato.md](./design-system-contrato.md).
 
@@ -166,7 +166,11 @@ Crop/local: `ImageCropDialog`, `LocationLine`, `InfiniteScroll` (patterns).
 
 ### Jogos / cosméticos / carteira / wrapped
 
-Containers `daily-*`, `games-*`, `wallet/*`, `wrapped/*` e rotas `games*`, `carteira` usam domain games/cosmetics/streak/wrapped. Preferências de tema no store tipam com `Theme` / `ThemeSettings` do domain.
+Containers `daily-*`, `games-*`, `wallet/*`, `wrapped/*` e rotas `games*`, `carteira` usam domain games/cosmetics/streak/wrapped/wallet. Preferências de tema no store tipam com `Theme` / `ThemeSettings` do domain.
+
+**Economia (Dez/2026, DS ≥ 0.49.3):** a aba Economia da carteira deixa de desenhar UI na rota — o front mapeia API → props das views `EconomySummaryCard`, `EconomyRewardsList`, `EconomyTitlesList`, `TransferFeePreview` (e painel admin `AdminEconomyPanel` quando couber). Commits tipicos no front: `feat(carteira|wallet): …` + bumps `chore(deps): design system 0.49.x`.
+
+**KofScript em páginas HTML (Dez/2026):** posts/páginas HTML passam o corpo ao quadro (`KofHtmlFrame` no DS; container `src/components/post/kof-html-frame.tsx`). O runtime pode ser servido pela **própria origem do app** (`public/kof/kof-runtime.mjs`, cópia do pacote — o lint do front ignora esse arquivo). A origem do quadro não fica vazia: o app injeta a origem correta (fix `feat/kof-origem-app`).
 
 ### Espaços sociais
 
@@ -199,4 +203,4 @@ Guards e banners: `HealthyUsage*`, `NightRestReminder`, `InstallPwaBanner`, `Not
 
 - Nem todo arquivo em `components/` listado acima foi aberto linha a linha; o mapa de rotas → imports domain foi gerado por busca estática no SHA do front.
 - `TokenInput` (patterns) é documentado no README do DS para onboarding/projetos; **não** apareceu import direto no front neste SHA (pode estar encapsulado dentro de `OnboardingView` / forms domain — **não verificado** aqui).
-- Versão efetiva instalada no lockfile do front: **não lida** nesta passagem (só o range `^0.48.4` do `package.json`).
+- Versão no `package.json` do front: **`^0.49.8`** (10/12/2026). Lockfile completo **não** foi aberto nesta passagem — o range bate com o tip do DS.

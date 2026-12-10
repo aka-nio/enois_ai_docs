@@ -1,6 +1,6 @@
 # Módulos e ambiente de desenvolvimento — Rede ÉNóis
 
-Mapa de colaboração para o Project Enois (fase 1). Fonte: repositórios públicos da org [Rede-ENois](https://github.com/Rede-ENois), lidos em 29/11/2026 (America/Sao_Paulo). Sem credenciais inventadas; lacunas marcadas como **desconhecido**.
+Mapa de colaboração para o Project Enois (fase 1). Fonte: repositórios públicos da org [Rede-ENois](https://github.com/Rede-ENois), base 29/11/2026; ponteiros de sync em 10/12/2026 (America/Sao_Paulo) — pin DS **0.49.8** / HowTo em [howto/](./howto/README.md). Sem credenciais inventadas; lacunas marcadas como **desconhecido**.
 
 ## 1. Visão de cada repositório
 
