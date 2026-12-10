@@ -2,8 +2,8 @@
 
 Visão geral do pacote [enois-design-system](https://github.com/Rede-ENois/enois-design-system), consumido por [enois-frontend](https://github.com/Rede-ENois/enois-frontend).
 
-Leitura: 29/11/2026 (America/Sao_Paulo).  
-Fontes: `main` do DS em `73397436005c44a8eeef9acf10f845d9c3c7ead0` (versão publicada no `package.json` **0.48.5**); front em `8ffb672a52cea497375b1a6757465716e5f7fc5a` (dep **^0.48.4**).
+Leitura: 10/12/2026 (America/Sao_Paulo).  
+Fontes: `main` do DS em `f4a0fb80abbb236ddbfaa3c110aa08b914149201` (`package.json` **0.49.8**); front tip `1193dbfc0abb70359c9a56c6863010f8bf13868d` (dep **`^0.49.8`**).
 
 Contrato de consumo/semver: [design-system-contrato.md](./design-system-contrato.md).  
 Componentes: [design-system-componentes.md](./design-system-componentes.md).  
@@ -39,11 +39,14 @@ flowchart TB
 | --- | --- | --- |
 | `@rede-enois/design-system/styles.css` | Tema Tailwind v4, paletas claro/escuro, reset, utilitários e CSS que os componentes usam | shipped |
 | `@rede-enois/design-system/ui` | Primitivos (button, dialog, input, toast…) | shipped |
-| `@rede-enois/design-system/patterns` | Composições genéricas (shell, infinite scroll, editores…) | shipped |
-| `@rede-enois/design-system/domain` | Views de produto (post, perfil, jogos, vagas…) | shipped |
+| `@rede-enois/design-system/patterns` | Composições genéricas (shell, infinite scroll, editores, `html-frame`/Kof…) | shipped |
+| `@rede-enois/design-system/domain` | Views de produto (post, perfil, jogos, vagas, carteira/economia…) | shipped |
 | `@rede-enois/design-system` | `EnoisProvider`, `useMessages`, `useAdapters`, `cn`, tipos de messages/adapters | shipped |
+| `@rede-enois/design-system/kof/kof-runtime.mjs` | Runtime KofScript (arquivo ESM) | shipped (0.49.x) |
+| `@rede-enois/design-system/kof/pacote.json` | Manifesto do pacote Kof | shipped (0.49.x) |
+| `@rede-enois/design-system/kof/kof-sandbox.html` | Sandbox HTML do quadro | shipped (0.49.x) |
 
-`package.json` `exports` (fato): `.`, `./ui`, `./patterns`, `./domain`, `./styles.css` — tipos em `dist/*.d.ts`. Não há outros entrypoints públicos documentados.
+`package.json` `exports` (fato 0.49.8): `.`, `./ui`, `./patterns`, `./domain`, `./styles.css`, `./kof/kof-runtime.mjs`, `./kof/pacote.json`, `./kof/kof-sandbox.html` — tipos em `dist/*.d.ts` para as camadas React.
 
 ## Instalação
 
@@ -157,4 +160,4 @@ Release: PR `chore(release): X.Y.Z` → merge → tag `vX.Y.Z` → CI no GitHub 
 ## Lacunas
 
 - Catálogo de props de **cada** view domain: ver [design-system-componentes.md](./design-system-componentes.md) (props detalhadas onde o tipo estava claro; demais marcadas como “ver `src/types/...`”).
-- Distância entre versão pinada no front (^0.48.4) e `package.json` do DS em `main` (0.48.5): o front pode estar um patch atrás do tip do DS — confirmar no lockfile do front se necessário.
+- Em 10/12/2026 o front pinava `^0.49.8` e o DS tip também era **0.49.8** (alinhados). Bumps recentes no front usam commits `chore(deps): design system 0.49.x [skip relock]` — só `package.json` (+ lock quando o bot/CI regenera).

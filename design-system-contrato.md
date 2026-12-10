@@ -1,6 +1,6 @@
 # Design system como contrato — Rede ÉNóis
 
-Pacote `@rede-enois/design-system` ([enois-design-system](https://github.com/Rede-ENois/enois-design-system)), consumido por [enois-frontend](https://github.com/Rede-ENois/enois-frontend). Lido em 29/11/2026 (America/Sao_Paulo). Estilo: [padroes-codigo-e-contribuicao.md](./padroes-codigo-e-contribuicao.md). Setup npm: [modulos-e-ambiente-dev.md](./modulos-e-ambiente-dev.md).
+Pacote `@rede-enois/design-system` ([enois-design-system](https://github.com/Rede-ENois/enois-design-system)), consumido por [enois-frontend](https://github.com/Rede-ENois/enois-frontend). Relido em 10/12/2026 (America/Sao_Paulo): tip DS `f4a0fb80` = **0.49.8**; front `package.json` pin **`^0.49.8`**. Estilo: [padroes-codigo-e-contribuicao.md](./padroes-codigo-e-contribuicao.md). Setup npm: [modulos-e-ambiente-dev.md](./modulos-e-ambiente-dev.md). HowTo: [howto/design-system.md](./howto/design-system.md).
 
 Catálogo (camadas/theming): [design-system-catalogo.md](./design-system-catalogo.md).  
 Componentes exportados: [design-system-componentes.md](./design-system-componentes.md).  
@@ -18,11 +18,14 @@ Views, layout, estilo, view models, microcopy padrão, tokens e temas moram no p
 | --- | --- | --- |
 | `@rede-enois/design-system/styles.css` | Tema, paletas, reset, CSS de componentes | — |
 | `@rede-enois/design-system/ui` | Primitivos (button, dialog, input, toast…) | — |
-| `@rede-enois/design-system/patterns` | Composições genéricas (layouts, infinite scroll…) | `ui` |
-| `@rede-enois/design-system/domain` | Views Énóis (post card, notificações, jogos…) | `patterns`, `ui`, outros domain |
+| `@rede-enois/design-system/patterns` | Composições genéricas (layouts, infinite scroll, `html-frame`/Kof…) | `ui` |
+| `@rede-enois/design-system/domain` | Views Énóis (post card, notificações, jogos, carteira/economia…) | `patterns`, `ui`, outros domain |
 | `@rede-enois/design-system` | `EnoisProvider`, `useMessages`, tipos de messages | — |
+| `@rede-enois/design-system/kof/*` | Runtime/sandbox KofScript publicados no pacote (`kof-runtime.mjs`, `pacote.json`, `kof-sandbox.html`) | — (assets de dist) |
 
 Regra: **só importam para baixo** (`domain → patterns → ui`). Feature domain pode importar outra feature domain.
+
+**KofScript (fato 0.49.x):** o interpretador oficial e o quadro sandboxed vivem em `src/patterns/html-frame/kof/`; o build copia para `dist/kof/…` e o `package.json` `exports` expõe esses arquivos. O front orquestra origem/CSP e pode espelhar o runtime em `public/kof/` (cópia byte a byte — não editar à mão no front).
 
 ## Regras de consumo (front)
 
