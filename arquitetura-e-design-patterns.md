@@ -1,6 +1,6 @@
 # Arquitetura e design patterns — Rede ÉNóis
 
-Base: `docs/ARCHITECTURE.md`, `docs/CONCURRENCY.md`, CONTRIBUTING/AGENTS do [enois-backend](https://github.com/Rede-ENois/enois-backend); encaixe do front/DS/CLI. Lido em 29/11/2026 (America/Sao_Paulo). Mapa de módulos e ambiente: [modulos-e-ambiente-dev.md](./modulos-e-ambiente-dev.md). Estilo de contribuição: [padroes-codigo-e-contribuicao.md](./padroes-codigo-e-contribuicao.md).
+Base: `docs/ARCHITECTURE.md`, `docs/CONCURRENCY.md`, CONTRIBUTING/AGENTS do [enois-backend](https://github.com/Rede-ENois/enois-backend); encaixe do front/DS/CLI. Relido em 10/12/2026 (America/Sao_Paulo). Mapa de módulos e ambiente: [modulos-e-ambiente-dev.md](./modulos-e-ambiente-dev.md). Estilo de contribuição: [padroes-codigo-e-contribuicao.md](./padroes-codigo-e-contribuicao.md). HowTo: [howto/](./howto/README.md).
 
 ## Visão em camadas (produto)
 
@@ -98,7 +98,9 @@ SSR: `beforeLoad` não cobre deep link SSR — tela protegida precisa revalidaç
 
 ## Design system: camadas e fronteira
 
-Entrypoints: `styles.css` → `/ui` → `/patterns` → `/domain` → raiz (`EnoisProvider`). Import só para baixo. Componente não busca API, não roteia, não lê store. Migração front→DS: view + container (ver [design-system-contrato.md](./design-system-contrato.md)).
+Entrypoints: `styles.css` → `/ui` → `/patterns` → `/domain` → raiz (`EnoisProvider`); mais assets `./kof/*` (runtime/sandbox KofScript) a partir de **0.49.x**. Import só para baixo. Componente não busca API, não roteia, não lê store. Migração front→DS: view + container (ver [design-system-contrato.md](./design-system-contrato.md)).
+
+**Recortes recentes (Dez/2026, sem inventar produto):** domain `wallet` ganhou views de economia (RBU/RPA, títulos, prévia de taxa, painel admin); patterns `html-frame/kof` embute o quadro KofScript — o front só passa origem/corpo e serve o runtime na origem do app quando necessário. Pin típico no consumidor: `@rede-enois/design-system` **`^0.49.8`**.
 
 ## CLI e backends alternativos
 

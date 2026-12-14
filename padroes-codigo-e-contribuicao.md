@@ -1,6 +1,6 @@
 # Padrões de código e contribuição — Rede ÉNóis
 
-Síntese dos `CONTRIBUTING.md` + `AGENTS.md` de [enois-backend](https://github.com/Rede-ENois/enois-backend), [enois-frontend](https://github.com/Rede-ENois/enois-frontend) e [enois-design-system](https://github.com/Rede-ENois/enois-design-system). Fonte lida em 29/11/2026 (America/Sao_Paulo). Setup local: [modulos-e-ambiente-dev.md](./modulos-e-ambiente-dev.md). Branches: [gitflow-e-ambientes.md](./gitflow-e-ambientes.md). Issues/branches: [fluxo-issues-e-branches.md](./fluxo-issues-e-branches.md).
+Síntese dos `CONTRIBUTING.md` + `AGENTS.md` de [enois-backend](https://github.com/Rede-ENois/enois-backend), [enois-frontend](https://github.com/Rede-ENois/enois-frontend) e [enois-design-system](https://github.com/Rede-ENois/enois-design-system). Fonte relida em 10/12/2026 (America/Sao_Paulo). Setup local: [modulos-e-ambiente-dev.md](./modulos-e-ambiente-dev.md). Branches: [gitflow-e-ambientes.md](./gitflow-e-ambientes.md). Issues/branches: [fluxo-issues-e-branches.md](./fluxo-issues-e-branches.md). HowTo: [howto/](./howto/README.md).
 
 ## Princípios comuns (casa)
 
@@ -51,9 +51,12 @@ Síntese dos `CONTRIBUTING.md` + `AGENTS.md` de [enois-backend](https://github.c
 | `local/type-boundaries` | Um tipo por arquivo em `src/types/**` |
 | `local/jsx-content-spacing` | Irmãos com conteúdo separados por linha em branco |
 | Sem `eslint-disable` / `@ts-ignore` / `as any` novo | `noInlineConfig`; corrija a regra ou o código |
-| Supressões legadas | `eslint-suppressions.json` só diminui (`--prune-suppressions`) |
+| Supressões legadas | `eslint-suppressions.json` só diminui (`--prune-suppressions`); baseline recusa arquivo novo e troca de dívida (Dez/2026) |
 | Sem cor hex solta; sem `console.log`/`debug`; storage só via `src/stores/` | — |
 | Import só pelos entrypoints do DS | nunca `@rede-enois/design-system/dist/...` |
+| Artefatos Kof espelhados | `public/kof/kof-runtime.mjs` é cópia do pacote — fora do lint |
+
+**Stack observada (Dez/2026, `package.json` do front):** Node `>=22.12`; React 19; TanStack Start/Router ~1.170; Vite 8; Tailwind 4; Vitest 5; `@rede-enois/design-system` **`^0.49.8`**.
 
 **Convenções:** texto de tela em `src/texts.ts`; comentário explica *porquê*; prettier 100 colunas / aspas duplas — rode só nos arquivos tocados; rota mãe precisa de `<Outlet/>` quando a filha casa.
 
@@ -86,6 +89,7 @@ Síntese dos `CONTRIBUTING.md` + `AGENTS.md` de [enois-backend](https://github.c
 
 ## Docs mortas / desalinhamentos
 
-- Front `CONTRIBUTING` menciona clone a partir de `main` num trecho e `qa` noutro — **autoritativo:** partir de `origin/qa` (AGENTS + GITFLOW).
+- Front `CONTRIBUTING` (Dez/2026) já manda `upstream/qa` no fluxo via fork — alinhado ao AGENTS/GITFLOW.
 - Backend README ainda cita Swagger em `:8081` — contrato vivo em [contrato-api.md](./contrato-api.md).
 - `FRONTEND_INTEGRATION.md` tem exemplos com `localStorage`/`X-User-Id` — históricos; preferir `api-client.ts`.
+- README do front ainda lista “Pendências” históricas (infra/produto); tratar como backlog, não como estado atual de cada item.

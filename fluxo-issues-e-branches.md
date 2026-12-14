@@ -1,6 +1,6 @@
 # Fluxo de issues e branches — Rede ÉNóis
 
-Como abrir issues/features e nomear branches nos repositórios oficiais. Base: `CONTRIBUTING.md`, templates `.github/ISSUE_TEMPLATE/`, `docs/GITFLOW.md` (backend) e `AGENTS.md` de [enois-backend](https://github.com/Rede-ENois/enois-backend), [enois-frontend](https://github.com/Rede-ENois/enois-frontend) e [enois-design-system](https://github.com/Rede-ENois/enois-design-system). Lido em 29/11/2026 (America/Sao_Paulo).
+Como abrir issues/features e nomear branches nos repositórios oficiais. Base: `CONTRIBUTING.md`, templates `.github/ISSUE_TEMPLATE/`, `docs/GITFLOW.md` (backend) e `AGENTS.md` de [enois-backend](https://github.com/Rede-ENois/enois-backend), [enois-frontend](https://github.com/Rede-ENois/enois-frontend) e [enois-design-system](https://github.com/Rede-ENois/enois-design-system). Relido em 10/12/2026 (America/Sao_Paulo).
 
 **Não é documentação oficial da Rede-ENois** — material comunitário de colaboração (NIO / Project Enois). Em divergência, prevalecem CONTRIBUTING/AGENTS/GITFLOW dos repos.
 
@@ -71,13 +71,7 @@ Regra de ouro: **nada entra em produção sem passar por QA.** Fluxo: **feature 
 6. PR **`qa` → `main`**: **só mantenedores**; agentes/contribuidores não abrem essa PR.
 7. Hotfix: branch de `main` → PR para `main` → depois PR do hotfix → `qa` (obrigatório).
 
-**Desalinhamento no CONTRIBUTING do front (fato):** o passo 3 do “Fluxo via fork” mostra
-
-```bash
-git fetch upstream && git checkout -b feat/minha-mudanca upstream/main
-```
-
-e, no parágrafo seguinte, manda partir sempre de `upstream/qa`. **Autoritativo para agentes e para este guia:** `AGENTS.md` + GITFLOW → branch a partir de `origin/qa` / `upstream/qa` (nunca de `main` no fluxo normal; nunca empilhar em feature não mergeada).
+**CONTRIBUTING do front (Dez/2026):** o fluxo via fork já documenta `git checkout -b feat/… upstream/qa` — alinhado ao `AGENTS.md` / GITFLOW. Base sempre `qa` (nunca `main` no fluxo normal; nunca empilhar em feature não mergeada).
 
 ### Comandos típicos (clone direto)
 
@@ -140,7 +134,7 @@ IA: marcar o checkbox do template; **nunca** `Co-authored-by: Cursor`, `cursorag
 
 | Tópico | Nosso doc | Fonte | Gap? |
 | --- | --- | --- | --- |
-| Base da branch = `qa`; PR → `qa` | Sim | Backend GITFLOW; Front/DS AGENTS + CONTRIBUTING (parágrafo qa) | Front CONTRIBUTING ainda mostra comando `upstream/main` — ver nota acima |
+| Base da branch = `qa`; PR → `qa` | Sim | Backend GITFLOW; Front/DS AGENTS + CONTRIBUTING (`upstream/qa`) | Alinhado (Dez/2026) |
 | Prefixos `feat/` `fix/` `chore/` `refactor/` | Sim | Front CONTRIBUTING; DS/Backend equivalentes | — |
 | Issue com plano + PR referencia issue | Sim | Seis regras de PR nos três CONTRIBUTING | — |
 | Templates issue `bug` / `enhancement` | Front + backend | `.github/ISSUE_TEMPLATE/` | DS **sem** ISSUE_TEMPLATE no clone |

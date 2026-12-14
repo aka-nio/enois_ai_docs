@@ -1,7 +1,7 @@
 # Componentes do design system
 
 Catálogo dos exports públicos de `@rede-enois/design-system`, por camada.  
-Leitura: 29/11/2026 (America/Sao_Paulo), SHA DS `73397436005c44a8eeef9acf10f845d9c3c7ead0` (v0.48.5).
+Leitura: 10/12/2026 (America/Sao_Paulo), SHA DS `f4a0fb80abbb236ddbfaa3c110aa08b914149201` (v**0.49.8**).
 
 Visão geral: [design-system-catalogo.md](./design-system-catalogo.md).  
 Contrato: [design-system-contrato.md](./design-system-contrato.md).  
@@ -208,10 +208,14 @@ Notas de contrato (README):
 
 - **games:** diários (`DailyBlocks`, `DailyMaze`, `DailyWord`, `DailyGamesPanel`, `DailyRanking`), `GameDetail`, `GamePlayer`, `GameEditorDialog`, `GameCommentsSection`, `GameReviewsSection`, `GameAnalyticsCard`, `TodayGamesCard`, `GameIcon`, constantes/protocolo do player
 - **cosmetics:** `CosmeticShop`, `CosmeticItemArt`, `ProfileCard`, `ProfileMiniCard`, `Nameplate`, `OfficialBanner`, `ProfileEffect`, `LookScene`, `cardTheme`, SACI (`SaciHalloweenDuel`, `HiddenSaci`, …)
-- **wallet:** `FrameShop`
+- **wallet (0.49.3+):** `FrameShop` + economia — `EconomySummaryCard`, `EconomyRewardsList`, `EconomyTitlesList`, `TransferFeePreview`, `AdminEconomyPanel` (tipos em `src/types/domain/wallet/*` e messages `WalletEconomyMessages`)
 - **streak:** `StreakCard`, `streakWeek`
 - **wrapped:** `WrappedExperience`, `WrappedSection`, `WrappedStat`
 - **wellbeing:** `HealthyUsageDialog`, `HealthyUsageReminder`, `NightRestReminder`
+
+### KofScript / html-frame (patterns, 0.49.x)
+
+Não é feature `domain`: vive em `src/patterns/html-frame/kof/` (`KofHtmlFrame`, protocolo/ponte, runtime ESM). Assets publicados via entrypoints `@rede-enois/design-system/kof/*`. Doc de produto no DS: `docs/kofscript-paginas.md`. O front tem container `src/components/post/kof-html-frame.tsx` e pode servir `public/kof/kof-runtime.mjs` na origem do app.
 
 ### espaços sociais (colagem, coleções, murais, feeds temáticos)
 

@@ -1,6 +1,6 @@
 # Gitflow e ambientes — Rede ÉNóis
 
-Base: `docs/GITFLOW.md` + `docs/DEPLOYMENT.md` + workflows do [enois-backend](https://github.com/Rede-ENois/enois-backend); README/AGENTS do [enois-frontend](https://github.com/Rede-ENois/enois-frontend) e [enois-design-system](https://github.com/Rede-ENois/enois-design-system). Lido em 29/11/2026 (America/Sao_Paulo). Contribuição: [padroes-codigo-e-contribuicao.md](./padroes-codigo-e-contribuicao.md). Sondas/contrato: [contrato-api.md](./contrato-api.md).
+Base: `docs/GITFLOW.md` + `docs/DEPLOYMENT.md` + workflows do [enois-backend](https://github.com/Rede-ENois/enois-backend); README/AGENTS do [enois-frontend](https://github.com/Rede-ENois/enois-frontend) e [enois-design-system](https://github.com/Rede-ENois/enois-design-system). Relido em 10/12/2026 (America/Sao_Paulo). Contribuição: [padroes-codigo-e-contribuicao.md](./padroes-codigo-e-contribuicao.md). Sondas/contrato: [contrato-api.md](./contrato-api.md). HowTo: [howto/](./howto/README.md).
 
 ## Regra de ouro
 
@@ -22,7 +22,7 @@ Base: `docs/GITFLOW.md` + `docs/DEPLOYMENT.md` + workflows do [enois-backend](ht
 - Rebase na `qa` antes do PR; sem merge de `main` para dentro da feature.
 - Commits pequenos; segurança: assunto neutro (repo público).
 
-Front CONTRIBUTING tem um trecho “a partir de `main`” — **autoritativo:** AGENTS/GITFLOW → partir de `origin/qa`.
+Front CONTRIBUTING (Dez/2026) e AGENTS/GITFLOW batem: partir de `origin/qa` / `upstream/qa`.
 
 ## Fluxo normal
 
