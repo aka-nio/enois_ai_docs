@@ -2,8 +2,8 @@
 
 Visão geral do pacote [enois-design-system](https://github.com/Rede-ENois/enois-design-system), consumido por [enois-frontend](https://github.com/Rede-ENois/enois-frontend).
 
-Leitura: 10/12/2026 (America/Sao_Paulo).  
-Fontes: `main` do DS em `f4a0fb80abbb236ddbfaa3c110aa08b914149201` (`package.json` **0.49.8**); front tip `1193dbfc0abb70359c9a56c6863010f8bf13868d` (dep **`^0.49.8`**).
+Leitura: 21/12/2026 (America/Sao_Paulo).  
+Fontes: `main` do DS em `6290dfa812affc26265fb4d90b02d21179c367c9` (`package.json` **0.52.6**); front `main` `1f9298023db620aa9a6556de11261c9175f3f29a` (dep **`^0.52.5`**). Front `qa` já pinava **`^0.52.6`**. DS `qa` ainda era **0.52.5**.
 
 Contrato de consumo/semver: [design-system-contrato.md](./design-system-contrato.md).  
 Componentes: [design-system-componentes.md](./design-system-componentes.md).  
@@ -42,11 +42,11 @@ flowchart TB
 | `@rede-enois/design-system/patterns` | Composições genéricas (shell, infinite scroll, editores, `html-frame`/Kof…) | shipped |
 | `@rede-enois/design-system/domain` | Views de produto (post, perfil, jogos, vagas, carteira/economia…) | shipped |
 | `@rede-enois/design-system` | `EnoisProvider`, `useMessages`, `useAdapters`, `cn`, tipos de messages/adapters | shipped |
-| `@rede-enois/design-system/kof/kof-runtime.mjs` | Runtime KofScript (arquivo ESM) | shipped (0.49.x) |
-| `@rede-enois/design-system/kof/pacote.json` | Manifesto do pacote Kof | shipped (0.49.x) |
-| `@rede-enois/design-system/kof/kof-sandbox.html` | Sandbox HTML do quadro | shipped (0.49.x) |
+| `@rede-enois/design-system/kof/kof-runtime.mjs` | Runtime KofScript (arquivo ESM) | shipped |
+| `@rede-enois/design-system/kof/pacote.json` | Manifesto do pacote Kof (versão + SHA-256 do runtime) | shipped |
+| `@rede-enois/design-system/kof/kof-sandbox.html` | Sandbox HTML do quadro, com CSP já escrita no build | shipped |
 
-`package.json` `exports` (fato 0.49.8): `.`, `./ui`, `./patterns`, `./domain`, `./styles.css`, `./kof/kof-runtime.mjs`, `./kof/pacote.json`, `./kof/kof-sandbox.html` — tipos em `dist/*.d.ts` para as camadas React.
+`package.json` `exports` (fato 0.52.6): `.`, `./ui`, `./patterns`, `./domain`, `./styles.css`, `./kof/kof-runtime.mjs`, `./kof/pacote.json`, `./kof/kof-sandbox.html` — os três Kof apontam para `dist/kof/*`. O tarball também inclui a pasta `kof/` na raiz (`files`: `dist` e `kof`). Tipos em `dist/*.d.ts` para as camadas React.
 
 ## Instalação
 
@@ -155,9 +155,10 @@ npm run storybook   # :6006
 npm run lint && npm run typecheck && npm test && npm run build && npm run test:dist
 ```
 
-Release: PR `chore(release): X.Y.Z` → merge → tag `vX.Y.Z` → CI no GitHub Packages. Prerelease `-rc.N` na dist-tag `next`.
+Release observada: merge na `main` → workflow **Release automatica** commita `chore(release): X.Y.Z`, cria a tag `vX.Y.Z` e o CI publica no GitHub Packages. O front recebe `ds-release` e atualiza o lock na `qa`. README/AGENTS ainda descrevem tag de mantenedor. Prerelease `-rc.N` na dist-tag `next`.
 
 ## Lacunas
 
 - Catálogo de props de **cada** view domain: ver [design-system-componentes.md](./design-system-componentes.md) (props detalhadas onde o tipo estava claro; demais marcadas como “ver `src/types/...`”).
-- Em 10/12/2026 o front pinava `^0.49.8` e o DS tip também era **0.49.8** (alinhados). Bumps recentes no front usam commits `chore(deps): design system 0.49.x [skip relock]` — só `package.json` (+ lock quando o bot/CI regenera).
+- Em 21/12/2026 o DS `main` era **0.52.6** e o front `main` pinava **`^0.52.5`**. A `qa` do front já pinava **`^0.52.6`**. Os bumps na `qa` do front usam commits `chore(deps): design system 0.52.x [skip relock]` — só `package.json` + lock, via `seguir-release-ds`.
+- GitHub Releases do DS ainda listam `v0.48.7` como latest. As versões 0.49.9–0.52.6 existem como **tags**, não como objetos de Release.

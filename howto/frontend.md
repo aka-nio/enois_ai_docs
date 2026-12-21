@@ -1,6 +1,6 @@
 # HowTo — enois-frontend
 
-Setup e contribuição no [Rede-ENois/enois-frontend](https://github.com/Rede-ENois/enois-frontend). Fontes: README + CONTRIBUTING + AGENTS (relidos em 10/12/2026, America/Sao_Paulo). Pin observado do DS: **`@rede-enois/design-system` `^0.49.8`**.
+Setup e contribuição no [Rede-ENois/enois-frontend](https://github.com/Rede-ENois/enois-frontend). Fontes: README + CONTRIBUTING + AGENTS (relidos em 21/12/2026, America/Sao_Paulo). Pin observado do DS: **`@rede-enois/design-system` `^0.52.5`** na `main`; na `qa` o pin já é **`^0.52.6`**. Node continua **`>=22.12`**. Base de branch continua **`upstream/qa`**; PR continua para **`qa`**.
 
 Índice HowTo: [README.md](./README.md).
 
@@ -44,6 +44,12 @@ export NODE_AUTH_TOKEN=ghp_seu_token
 ```bash
 npm install
 npm run dev
+```
+
+O quadro do KofScript busca `/kof/kof-runtime.mjs`, `/kof/pacote.json` e `/kof/kof-sandbox.html` na origem do app. A imagem Docker copia a pasta `kof/` do pacote instalado para `public/kof` **antes** do `vite build`. No clone da `main`, o git hoje tem só os dois primeiros arquivos em `public/kof`; o `kof-sandbox.html` não está commitado. O README oficial não descreve um passo extra de cópia no `npm run dev`. Conferência local do pacote instalado:
+
+```bash
+node scripts/check-kof-publico.mjs
 ```
 
 URL tipica: `http://localhost:8080` (veja o terminal do Vite).
@@ -90,13 +96,15 @@ git push -u origin HEAD
 
 ## Bump do design system
 
-Quando o DS publicar uma versão que você precisa:
+Na `qa`, o workflow `seguir-release-ds.yml` instala sozinho a versão que o DS acabou de publicar e commita o lock (`chore(deps): design system X.Y.Z [skip relock]`). O lock só chega na `qa` depois do conserto de 11/12/2026 (o checkout ficava em detached HEAD e o push virava no-op). Produção continua só pelo PR `qa` → `main`.
+
+Numa branch de feature, quando você precisa de uma versão que a `qa` ainda não tem:
 
 ```bash
 npm install @rede-enois/design-system@^X.Y.Z
 ```
 
-A PR de bump muda **só** `package.json` + `package-lock.json`. Código do DS ainda em review: use `-rc` da dist-tag `next` e troque pela final antes do merge. Fluxo completo: [design-system.md](./design-system.md#release--bump-no-front).
+Esse bump muda **só** `package.json` + `package-lock.json`. Código do DS ainda em review: use `-rc` da dist-tag `next` e troque pela final antes do merge. Fluxo completo: [design-system.md](./design-system.md#release--bump-no-front).
 
 ## Checks e docs oficiais
 
@@ -104,6 +112,8 @@ A PR de bump muda **só** `package.json` + `package-lock.json`. Código do DS ai
 | --- | --- |
 | `npm run lint` / `typecheck` / `test` / `build` | Antes de todo push |
 | `npm run test:eslint-rules` | Se mudou regra de lint |
+| `npm run test:scripts` | O CI do PR roda isto (baseline de lint + teste do check do Kof) |
+| `node scripts/check-kof-publico.mjs` | O CI do PR confere os três estáticos do pacote instalado |
 | Prova no browser | Se a pessoa vê a mudança |
 
 Detalhe longo: [ambiente-dev-bugfixing.md](../ambiente-dev-bugfixing.md), [design-system-uso-frontend.md](../design-system-uso-frontend.md), [fluxo-issues-e-branches.md](../fluxo-issues-e-branches.md).

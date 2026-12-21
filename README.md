@@ -3,7 +3,7 @@
 Material de **estudo e colaboração comunitária** (NIO / Project Enois).  
 **Não é documentação oficial da [Rede-ENois](https://github.com/Rede-ENois).** Sintetizado a partir de repositórios públicos da Rede para apoiar onboarding e contribuição.
 
-Atualização de leitura: 10/12/2026 (America/Sao_Paulo).
+Atualização de leitura: 21/12/2026 (America/Sao_Paulo). Tip DS **0.52.6**; pin no front `main` **`^0.52.5`**.
 
 ## HowTo (comece por aqui)
 

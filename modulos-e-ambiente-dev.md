@@ -1,6 +1,6 @@
 # Módulos e ambiente de desenvolvimento — Rede ÉNóis
 
-Mapa de colaboração para o Project Enois (fase 1). Fonte: repositórios públicos da org [Rede-ENois](https://github.com/Rede-ENois), base 29/11/2026; ponteiros de sync em 10/12/2026 (America/Sao_Paulo) — pin DS **0.49.8** / HowTo em [howto/](./howto/README.md). Sem credenciais inventadas; lacunas marcadas como **desconhecido**.
+Mapa de colaboração para o Project Enois (fase 1). Fonte: repositórios públicos da org [Rede-ENois](https://github.com/Rede-ENois), base 29/11/2026; ponteiros de sync em 21/12/2026 (America/Sao_Paulo) — DS `main` **0.52.6**; pin no front `main` **`^0.52.5`** / HowTo em [howto/](./howto/README.md). Sem credenciais inventadas; lacunas marcadas como **desconhecido**.
 
 ## 1. Visão de cada repositório
 
@@ -208,8 +208,9 @@ Ver diagramas 1, 2 e 5 acima. Resumo:
 ### Design system
 
 - Registry: `https://npm.pkg.github.com` via `.npmrc` + `NODE_AUTH_TOKEN` (`read:packages`) — **mesmo pacote público exige token**.
-- Front depende de `@rede-enois/design-system` (versão pinada no `package.json`); peers: React 19, lucide-react, Tailwind 4.
+- Front depende de `@rede-enois/design-system` (versão pinada no `package.json`; em 21/12/2026 a `main` estava em `^0.52.5`); peers: React 19, lucide-react, Tailwind 4.
 - Camadas: `styles.css` → `ui` → `patterns` → `domain`; DS não busca API nem roteia.
+- Kof: o pacote leva a pasta `kof/` (runtime, `pacote.json`, `kof-sandbox.html`). A imagem Docker do front copia essa pasta para `public/kof` antes do build.
 
 ### Api-gateway (ML)
 

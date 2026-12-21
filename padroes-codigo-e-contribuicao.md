@@ -1,6 +1,6 @@
 # Padrões de código e contribuição — Rede ÉNóis
 
-Síntese dos `CONTRIBUTING.md` + `AGENTS.md` de [enois-backend](https://github.com/Rede-ENois/enois-backend), [enois-frontend](https://github.com/Rede-ENois/enois-frontend) e [enois-design-system](https://github.com/Rede-ENois/enois-design-system). Fonte relida em 10/12/2026 (America/Sao_Paulo). Setup local: [modulos-e-ambiente-dev.md](./modulos-e-ambiente-dev.md). Branches: [gitflow-e-ambientes.md](./gitflow-e-ambientes.md). Issues/branches: [fluxo-issues-e-branches.md](./fluxo-issues-e-branches.md). HowTo: [howto/](./howto/README.md).
+Síntese dos `CONTRIBUTING.md` + `AGENTS.md` de [enois-backend](https://github.com/Rede-ENois/enois-backend), [enois-frontend](https://github.com/Rede-ENois/enois-frontend) e [enois-design-system](https://github.com/Rede-ENois/enois-design-system). Fonte relida em 21/12/2026 (America/Sao_Paulo): CONTRIBUTING/AGENTS do front e do DS **não** mudaram depois de 10/12; o que mudou foi código, pin e workflows. Setup local: [modulos-e-ambiente-dev.md](./modulos-e-ambiente-dev.md). Branches: [gitflow-e-ambientes.md](./gitflow-e-ambientes.md). Issues/branches: [fluxo-issues-e-branches.md](./fluxo-issues-e-branches.md). HowTo: [howto/](./howto/README.md).
 
 ## Princípios comuns (casa)
 
@@ -54,9 +54,9 @@ Síntese dos `CONTRIBUTING.md` + `AGENTS.md` de [enois-backend](https://github.c
 | Supressões legadas | `eslint-suppressions.json` só diminui (`--prune-suppressions`); baseline recusa arquivo novo e troca de dívida (Dez/2026) |
 | Sem cor hex solta; sem `console.log`/`debug`; storage só via `src/stores/` | — |
 | Import só pelos entrypoints do DS | nunca `@rede-enois/design-system/dist/...` |
-| Artefatos Kof espelhados | `public/kof/kof-runtime.mjs` é cópia do pacote — fora do lint |
+| Artefatos Kof espelhados | `public/kof/*` (runtime, `pacote.json`, sandbox) é cópia do pacote — fora do lint. O CI confere os três no pacote instalado |
 
-**Stack observada (Dez/2026, `package.json` do front):** Node `>=22.12`; React 19; TanStack Start/Router ~1.170; Vite 8; Tailwind 4; Vitest 5; `@rede-enois/design-system` **`^0.49.8`**.
+**Stack observada (21/12/2026, `package.json` do front `main`):** Node `>=22.12`; React `^19.3.1`; TanStack Router `1.171.0` / Start `1.170.1`; Vite `^8.4.0`; Tailwind 4; Vitest `^5.1.2`; `@rede-enois/design-system` **`^0.52.5`** (`qa`: **`^0.52.6`**).
 
 **Convenções:** texto de tela em `src/texts.ts`; comentário explica *porquê*; prettier 100 colunas / aspas duplas — rode só nos arquivos tocados; rota mãe precisa de `<Outlet/>` quando a filha casa.
 
@@ -68,7 +68,7 @@ Síntese dos `CONTRIBUTING.md` + `AGENTS.md` de [enois-backend](https://github.c
 
 **Regras:** camadas `domain → patterns → ui` (só importam para baixo); sem fetch/rota/store/`@tanstack`/`zustand`/`@/`; view models, não DTOs; copy fixa via `useMessages()`; tokens, não hex/`px`/`!important`; story + teste por view exportada; código/commits/branch em **inglês**, copy de usuário em pt-BR.
 
-**Release:** agente prepara `chore(release): X.Y.Z`; mantenedor faz tag `vX.Y.Z` (ou `-rc` → dist-tag `next`). Sem `npm publish` / push de tag por agente.
+**Release:** o caminho observado é o workflow **Release automatica** depois do merge na `main` (versão, tag, publish, aviso ao front). AGENTS ainda descreve tag de mantenedor. Agente não dá `npm publish` nem push de tag. Prerelease `-rc` continua na dist-tag `next`.
 
 ## Commits e templates
 

@@ -1,6 +1,6 @@
 # Fluxo de issues e branches — Rede ÉNóis
 
-Como abrir issues/features e nomear branches nos repositórios oficiais. Base: `CONTRIBUTING.md`, templates `.github/ISSUE_TEMPLATE/`, `docs/GITFLOW.md` (backend) e `AGENTS.md` de [enois-backend](https://github.com/Rede-ENois/enois-backend), [enois-frontend](https://github.com/Rede-ENois/enois-frontend) e [enois-design-system](https://github.com/Rede-ENois/enois-design-system). Relido em 10/12/2026 (America/Sao_Paulo).
+Como abrir issues/features e nomear branches nos repositórios oficiais. Base: `CONTRIBUTING.md`, templates `.github/ISSUE_TEMPLATE/`, `docs/GITFLOW.md` (backend) e `AGENTS.md` de [enois-backend](https://github.com/Rede-ENois/enois-backend), [enois-frontend](https://github.com/Rede-ENois/enois-frontend) e [enois-design-system](https://github.com/Rede-ENois/enois-design-system). Relido em 21/12/2026 (America/Sao_Paulo): regras de issue, label e branch **não** mudaram. Release/bump do DS: ver [howto/design-system.md](./howto/design-system.md).
 
 **Não é documentação oficial da Rede-ENois** — material comunitário de colaboração (NIO / Project Enois). Em divergência, prevalecem CONTRIBUTING/AGENTS/GITFLOW dos repos.
 
@@ -152,7 +152,7 @@ Issue em `enois-frontend` → template “Relatar um problema” (label `bug`) �
 Issue em `enois-backend` → “Sugerir uma melhoria” (label `enhancement`) com plano e prova → branch `feat/selos-lista` de `qa` → PR para `qa` → checks Maven + revisão → QA → promoção por mantenedor.
 
 **3. Novo componente (DS)**  
-Issue em `enois-design-system` (sem template formal; incluir plano + prova) → branch `feat/empty-state` de `qa` → PR para `qa` → lint/typecheck/test/build/test:dist → release/`chore(release)` e bump no front ficam com mantenedores/fluxo de release.
+Issue em `enois-design-system` (sem template formal; incluir plano + prova) → branch `feat/empty-state` de `qa` → PR para `qa` → lint/typecheck/test/build/test:dist → depois do promote para `main`, o workflow de release publica a versão e o front atualiza o lock na `qa`. Agente não empurra tag.
 
 **4. Hotfix**  
 `hotfix/login-500` a partir de `main` → PR para `main` → depois PR do mesmo fix para `qa`.

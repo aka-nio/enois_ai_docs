@@ -1,6 +1,6 @@
 # HowTo — enois-design-system
 
-Setup e contribuição no [Rede-ENois/enois-design-system](https://github.com/Rede-ENois/enois-design-system) (`@rede-enois/design-system`). Fontes: README + CONTRIBUTING + AGENTS (relidos em 10/12/2026, America/Sao_Paulo). Versão tip observada: **0.49.8**.
+Setup e contribuição no [Rede-ENois/enois-design-system](https://github.com/Rede-ENois/enois-design-system) (`@rede-enois/design-system`). Fontes: README + CONTRIBUTING + AGENTS (relidos em 21/12/2026, America/Sao_Paulo). Versão tip observada na `main`: **0.52.6** (tag `v0.52.6`). A `qa` ainda está em **0.52.5**. Node continua **`>=22.12`**. Branch de feature continua saindo da **`qa`**; PR continua para **`qa`**.
 
 Índice HowTo: [README.md](./README.md).
 
@@ -8,7 +8,7 @@ Setup e contribuição no [Rede-ENois/enois-design-system](https://github.com/Re
 
 - Tokens, temas, `ui` / `patterns` / `domain`
 - View models, microcopy padrão (`useMessages`), stories e testes de view
-- Assets KofScript publicados em `dist/kof/*` (quando a feature toca o quadro)
+- Assets KofScript: o build monta `kof/` na raiz do pacote **e** `dist/kof/` (os `exports` apontam para `dist/kof/*`). O `files` do `package.json` inclui `kof`. O front copia a pasta `kof/` da raiz.
 
 **Não** buscar API, navegar, ler store Zustand/TanStack, nem importar DTO do backend.
 
@@ -71,17 +71,23 @@ sequenceDiagram
   participant Front as enois-frontend
 
   Dev->>DS: PR feat/fix → qa
-  M->>DS: merge + chore(release) X.Y.Z
-  M->>DS: tag vX.Y.Z (CI publica Packages)
-  Dev->>Front: npm install @rede-enois/design-system@^X.Y.Z
-  Dev->>Front: PR bump (só package.json + lock) → qa
+  M->>DS: promote qa → main
+  DS->>DS: Release automatica (versão + tag)
+  DS->>Front: aviso ds-release
+  Front->>Front: lock na qa (seguir-release-ds)
+  M->>Front: PR qa → main
 ```
 
-1. Agente/contribuidor prepara código e, se pedido, PR `chore(release): X.Y.Z` (só version + lock).
-2. Mantenedor faz merge e **tag** `vX.Y.Z` (ou `vX.Y.Z-rc.N` → dist-tag `next`).
-3. No front: bump com `npm install @rede-enois/design-system@^X.Y.Z` — não regenerar o lock inteiro à mão.
+O código observado (workflow `release.yml`, desde 24/11/2026) é este:
 
-Semver: remover/renomear export ou mudar significado de prop = **major** + PR coordenada no front.
+1. Merge na `main` do DS dispara **Release automatica**. O workflow escolhe a próxima versão, commita `chore(release): X.Y.Z [skip release]`, cria a tag `vX.Y.Z` e avisa o front.
+2. O contador anda em patch até `.9` e então abre a próxima minor (`0.52.9` → `0.53.0`). Uma quebra de prop recente saiu como **0.52.2**, não como major.
+3. O front recebe `ds-release`, espera o pacote aparecer no registry e commita o lock na `qa`. Em 11/12/2026 isso passou a chegar de verdade na `qa`.
+4. Agente **não** empurra tag, **não** dá `npm publish` e **não** dispara publish na mão.
+
+README e AGENTS do DS ainda descrevem o caminho antigo (PR `chore(release)` e tag de mantenedor). Em divergência, o código dos workflows vale. Prerelease `-rc.N` continua na dist-tag `next`.
+
+Numa branch de feature do front, o bump manual continua `npm install @rede-enois/design-system@^X.Y.Z` — não regenerar o lock inteiro à mão.
 
 ## Leitura complementar
 

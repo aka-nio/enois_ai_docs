@@ -2,7 +2,7 @@
 
 Guia prático (português simples) para começar a contribuir. Material comunitário NIO / Project Enois — **não** substitui `CONTRIBUTING.md` / `AGENTS.md` oficiais da [Rede-ENois](https://github.com/Rede-ENois).
 
-Atualização: 10/12/2026 (America/Sao_Paulo).
+Atualização: 21/12/2026 (America/Sao_Paulo). Pin do DS no front `main`: **`^0.52.5`** (`qa` já está em **`^0.52.6`**).
 
 ## Como os projetos se encaixam
 

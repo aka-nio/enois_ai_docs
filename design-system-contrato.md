@@ -1,6 +1,6 @@
 # Design system como contrato — Rede ÉNóis
 
-Pacote `@rede-enois/design-system` ([enois-design-system](https://github.com/Rede-ENois/enois-design-system)), consumido por [enois-frontend](https://github.com/Rede-ENois/enois-frontend). Relido em 10/12/2026 (America/Sao_Paulo): tip DS `f4a0fb80` = **0.49.8**; front `package.json` pin **`^0.49.8`**. Estilo: [padroes-codigo-e-contribuicao.md](./padroes-codigo-e-contribuicao.md). Setup npm: [modulos-e-ambiente-dev.md](./modulos-e-ambiente-dev.md). HowTo: [howto/design-system.md](./howto/design-system.md).
+Pacote `@rede-enois/design-system` ([enois-design-system](https://github.com/Rede-ENois/enois-design-system)), consumido por [enois-frontend](https://github.com/Rede-ENois/enois-frontend). Relido em 21/12/2026 (America/Sao_Paulo): tip DS `6290dfa8` = **0.52.6**; front `main` pin **`^0.52.5`**; front `qa` pin **`^0.52.6`**. Estilo: [padroes-codigo-e-contribuicao.md](./padroes-codigo-e-contribuicao.md). Setup npm: [modulos-e-ambiente-dev.md](./modulos-e-ambiente-dev.md). HowTo: [howto/design-system.md](./howto/design-system.md).
 
 Catálogo (camadas/theming): [design-system-catalogo.md](./design-system-catalogo.md).  
 Componentes exportados: [design-system-componentes.md](./design-system-componentes.md).  
@@ -21,11 +21,11 @@ Views, layout, estilo, view models, microcopy padrão, tokens e temas moram no p
 | `@rede-enois/design-system/patterns` | Composições genéricas (layouts, infinite scroll, `html-frame`/Kof…) | `ui` |
 | `@rede-enois/design-system/domain` | Views Énóis (post card, notificações, jogos, carteira/economia…) | `patterns`, `ui`, outros domain |
 | `@rede-enois/design-system` | `EnoisProvider`, `useMessages`, tipos de messages | — |
-| `@rede-enois/design-system/kof/*` | Runtime/sandbox KofScript publicados no pacote (`kof-runtime.mjs`, `pacote.json`, `kof-sandbox.html`) | — (assets de dist) |
+| `@rede-enois/design-system/kof/*` | Runtime/sandbox KofScript (`kof-runtime.mjs`, `pacote.json`, `kof-sandbox.html`); `exports` aponta para `dist/kof/*` | — |
 
 Regra: **só importam para baixo** (`domain → patterns → ui`). Feature domain pode importar outra feature domain.
 
-**KofScript (fato 0.49.x):** o interpretador oficial e o quadro sandboxed vivem em `src/patterns/html-frame/kof/`; o build copia para `dist/kof/…` e o `package.json` `exports` expõe esses arquivos. O front orquestra origem/CSP e pode espelhar o runtime em `public/kof/` (cópia byte a byte — não editar à mão no front).
+**KofScript (fato 0.52.x):** o interpretador e o quadro sandboxed vivem em `src/patterns/html-frame/kof/`. O build (`scripts/montar-kof-dist.mjs`) escreve a pasta `kof/` na **raiz do pacote** e também em `dist/kof/`. O `files` do tarball é `["dist","kof"]`. O front copia a pasta `kof/` do pacote instalado para `public/kof` antes do `vite build` (Dockerfile). O CI do front confere os três arquivos e o SHA do runtime (`scripts/check-kof-publico.mjs`). A cópia é byte a byte — não editar à mão no front. O doc `docs/kofscript-paginas.md` ainda diz que o tarball leva só `dist`; o `package.json` do pacote é o fato atual.
 
 ## Regras de consumo (front)
 
@@ -42,7 +42,7 @@ Regra: **só importam para baixo** (`domain → patterns → ui`). Feature domai
 
 6. Provider opcional (`EnoisProvider`); sem ele valem defaults pt-BR.
 7. Dados entram por props; ações saem por callbacks; hrefs e URLs de mídia vêm do app (`AppLink`, `useAdapters().resolveMediaUrl`).
-8. Bump no front: só `package.json` + lock via `npm install @rede-enois/design-system@^X.Y.Z` — não regenerar o lock inteiro.
+8. Bump na `qa` do front: o workflow `seguir-release-ds` instala a versão publicada e commita só `package.json` + lock. Numa branch de feature, o mesmo par sai de `npm install @rede-enois/design-system@^X.Y.Z` — não regenerar o lock inteiro.
 9. Código DS ainda em review: instalar `-rc` da dist-tag `next`; trocar pela versão final antes do merge.
 
 ## Regras de produção (dentro do DS)
@@ -90,18 +90,20 @@ Linguagem visual: `docs/visual-language.md` — mudança de shell/tokens/post ca
 
 | Mudança | Versão |
 | --- | --- |
-| Remover/renomear export ou prop; mudar significado/default | **major** + PR coordenada no front |
+| Remover/renomear export ou prop; mudar significado/default | a regra escrita pede **major** + PR coordenada no front |
 | Feature compatível | minor |
 | Correção sem quebrar API | patch |
 | Código em review para o front | `vX.Y.Z-rc.N` → dist-tag `next` |
 
-**Fluxo de release (mantenedor):**
+Na prática, o workflow **Release automatica** só incrementa o contador (patch até `.9`, depois a próxima minor). A remoção de `hasMore` em `NotificationsPanel` saiu como **0.52.2**. Quem consome o pacote precisa olhar o contrato, não só o número.
 
-1. PR `chore(release): X.Y.Z` (só version + lock) → merge.
-2. Tag `vX.Y.Z` → CI publica no GitHub Packages.
-3. PR no front pinando a nova versão.
+**Fluxo de release observado:**
+
+1. Promote `qa` → `main` no DS. O workflow `release.yml` commita `chore(release): X.Y.Z` e cria a tag `vX.Y.Z`.
+2. A tag dispara o publish no GitHub Packages e o aviso `ds-release` ao front.
+3. O front commita o lock na `qa`. Produção só com PR `qa` → `main`.
 4. Agentes **não** pusham tag, não `npm publish`, não disparam publish na mão.
-5. Não soltar um release por microfix se já houver `chore(release)` aberto — agregar.
+5. README/AGENTS do DS ainda descrevem tag de mantenedor. O código do workflow é o caminho que está rodando.
 
 ## Checklist colaborador
 
