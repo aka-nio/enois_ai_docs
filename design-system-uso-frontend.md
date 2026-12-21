@@ -2,9 +2,11 @@
 
 Como [enois-frontend](https://github.com/Rede-ENois/enois-frontend) consome `@rede-enois/design-system`.
 
-Leitura: 10/12/2026 (America/Sao_Paulo).  
-Front tip `1193dbfc0abb70359c9a56c6863010f8bf13868d`; dep `package.json`: **`@rede-enois/design-system`: `^0.49.8`**.  
-DS tip lido em paralelo: `f4a0fb80abbb236ddbfaa3c110aa08b914149201` (v**0.49.8**).
+Leitura: 21/12/2026 (America/Sao_Paulo).  
+Front `main` `1f9298023db620aa9a6556de11261c9175f3f29a`; dep `package.json`: **`@rede-enois/design-system`: `^0.52.5`**.  
+Front `qa` `a8c3cab616254d01ac4ed6e0cbb9f10bcde57779` já pinava **`^0.52.6`**.  
+DS `main` lido em paralelo: `6290dfa812affc26265fb4d90b02d21179c367c9` (v**0.52.6**).  
+A contagem de imports abaixo é da leitura de 10/12/2026; não foi recontada neste SHA.
 
 Catálogo: [design-system-catalogo.md](./design-system-catalogo.md) · Componentes: [design-system-componentes.md](./design-system-componentes.md) · Contrato: [design-system-contrato.md](./design-system-contrato.md).
 
@@ -170,7 +172,11 @@ Containers `daily-*`, `games-*`, `wallet/*`, `wrapped/*` e rotas `games*`, `cart
 
 **Economia (Dez/2026, DS ≥ 0.49.3):** a aba Economia da carteira deixa de desenhar UI na rota — o front mapeia API → props das views `EconomySummaryCard`, `EconomyRewardsList`, `EconomyTitlesList`, `TransferFeePreview` (e painel admin `AdminEconomyPanel` quando couber). Commits tipicos no front: `feat(carteira|wallet): …` + bumps `chore(deps): design system 0.49.x`.
 
-**KofScript em páginas HTML (Dez/2026):** posts/páginas HTML passam o corpo ao quadro (`KofHtmlFrame` no DS; container `src/components/post/kof-html-frame.tsx`). O runtime pode ser servido pela **própria origem do app** (`public/kof/kof-runtime.mjs`, cópia do pacote — o lint do front ignora esse arquivo). A origem do quadro não fica vazia: o app injeta a origem correta (fix `feat/kof-origem-app`).
+**KofScript em páginas HTML (Dez/2026):** posts/páginas HTML passam o corpo ao quadro (`KofHtmlFrame` no DS; container `src/components/post/kof-html-frame.tsx`). O quadro busca três estáticos na **própria origem do app**: `/kof/kof-runtime.mjs`, `/kof/pacote.json` e `/kof/kof-sandbox.html`. A imagem Docker copia `node_modules/@rede-enois/design-system/kof` para `public/kof` antes do `vite build`. O CI confere esses três arquivos no pacote instalado. No git da `main`, `public/kof` hoje tem só runtime e `pacote.json`. O lint do front ignora os arquivos espelhados. A origem do quadro não fica vazia: o app injeta a origem correta.
+
+**Notificações (DS 0.52.2):** `NotificationsPanel` usa `hasMoreByTab`. A prop `hasMore` saiu. Sem `hasMoreByTab` a página completa não mostra o botão de carregar mais.
+
+**Outros recortes já na `main`:** `ProfileIdentitySection` em appearance; `spendReply` / `GameSpendRequest` / `GameSpendResult` em games; tipo `DisputeInvestigation` em moderation; `E2eSetupBanner` aceita `onResetEncryptionPassword` opcional. A `qa` do front (18/12) ainda tinha cargos e salários e o conserto de aviso lido que reaparecia — isso não estava na `main` nesta leitura.
 
 ### Espaços sociais
 
@@ -195,7 +201,7 @@ Guards e banners: `HealthyUsage*`, `NightRestReminder`, `InstallPwaBanner`, `Not
 
 1. Views nascem no pacote; front só orquestra.
 2. Só entrypoints públicos — nunca `/dist/...`.
-3. Bump: `npm install @rede-enois/design-system@^X.Y.Z` (só `package.json` + lock; não regenerar lock inteiro).
+3. Bump: na `qa`, o workflow `seguir-release-ds` atualiza o lock sozinho. Numa feature, `npm install @rede-enois/design-system@^X.Y.Z` (só `package.json` + lock; não regenerar lock inteiro).
 4. Código ainda em review no DS: instalar `-rc` da tag `next`; trocar pela final antes do merge.
 5. Uma cópia dos peers (React, lucide, Tailwind).
 
@@ -203,4 +209,4 @@ Guards e banners: `HealthyUsage*`, `NightRestReminder`, `InstallPwaBanner`, `Not
 
 - Nem todo arquivo em `components/` listado acima foi aberto linha a linha; o mapa de rotas → imports domain foi gerado por busca estática no SHA do front.
 - `TokenInput` (patterns) é documentado no README do DS para onboarding/projetos; **não** apareceu import direto no front neste SHA (pode estar encapsulado dentro de `OnboardingView` / forms domain — **não verificado** aqui).
-- Versão no `package.json` do front: **`^0.49.8`** (10/12/2026). Lockfile completo **não** foi aberto nesta passagem — o range bate com o tip do DS.
+- Versão no `package.json` do front `main`: **`^0.52.5`** (21/12/2026). A `qa` já estava em **`^0.52.6`**. O tip publicado do DS era **0.52.6**. Lockfile completo **não** foi aberto nesta passagem.

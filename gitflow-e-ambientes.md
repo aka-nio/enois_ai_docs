@@ -1,6 +1,6 @@
 # Gitflow e ambientes — Rede ÉNóis
 
-Base: `docs/GITFLOW.md` + `docs/DEPLOYMENT.md` + workflows do [enois-backend](https://github.com/Rede-ENois/enois-backend); README/AGENTS do [enois-frontend](https://github.com/Rede-ENois/enois-frontend) e [enois-design-system](https://github.com/Rede-ENois/enois-design-system). Relido em 10/12/2026 (America/Sao_Paulo). Contribuição: [padroes-codigo-e-contribuicao.md](./padroes-codigo-e-contribuicao.md). Sondas/contrato: [contrato-api.md](./contrato-api.md). HowTo: [howto/](./howto/README.md).
+Base: `docs/GITFLOW.md` + `docs/DEPLOYMENT.md` + workflows do [enois-backend](https://github.com/Rede-ENois/enois-backend); README/AGENTS do [enois-frontend](https://github.com/Rede-ENois/enois-frontend) e [enois-design-system](https://github.com/Rede-ENois/enois-design-system). Relido em 21/12/2026 (America/Sao_Paulo). A base de branch (feature a partir de `qa`, PR para `qa`) não mudou. Contribuição: [padroes-codigo-e-contribuicao.md](./padroes-codigo-e-contribuicao.md). Sondas/contrato: [contrato-api.md](./contrato-api.md). HowTo: [howto/](./howto/README.md).
 
 ## Regra de ouro
 
@@ -53,7 +53,7 @@ Front CONTRIBUTING (Dez/2026) e AGENTS/GITFLOW batem: partir de `origin/qa` / `u
 | --- | --- | --- |
 | Backend | verify/testes; checagens de migração Flyway | Build → Harbor → Portainer |
 | Front | lint/typecheck/test/build | Build imagem Nitro → Harbor → Portainer |
-| DS | lint/typecheck/test/build/test:dist | Release por **tag** `v*` (publish Packages); feature PRs → `qa` |
+| DS | lint/typecheck/test/build/test:dist | Merge na `main` → **Release automatica** (versão + tag `v*`) → publish Packages; feature PRs → `qa` |
 
 ## Deploy atual: Harbor + Portainer
 
@@ -110,7 +110,7 @@ Deploy falhou: log de CI + sondas; agentes não “consertam” pipeline com pus
 
 ## Design system → consumidores
 
-Release DS (tag) ≠ deploy Portainer. Depois da publish: PR de bump no front (e quem mais consumir). Workflow `seguir-release-ds` no front existe para acompanhar releases — detalhe operacional: **confirmar no workflow** ao usar.
+Release DS (tag) ≠ deploy Portainer. Depois do publish, o front recebe `ds-release` e o workflow `seguir-release-ds` commita o lock na `qa`. Em 11/12/2026 esse push passou a chegar de verdade na `qa`. Produção do front continua só com PR `qa` → `main`. Uma feature que precisa de versão ainda não pinada na `qa` faz o bump na própria branch.
 
 ## Desconhecido / parcial
 

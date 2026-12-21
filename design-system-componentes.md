@@ -1,7 +1,7 @@
 # Componentes do design system
 
 Catálogo dos exports públicos de `@rede-enois/design-system`, por camada.  
-Leitura: 10/12/2026 (America/Sao_Paulo), SHA DS `f4a0fb80abbb236ddbfaa3c110aa08b914149201` (v**0.49.8**).
+Leitura: 21/12/2026 (America/Sao_Paulo), SHA DS `6290dfa812affc26265fb4d90b02d21179c367c9` (v**0.52.6**). A lista abaixo foi aprofundada só onde o contrato ou um export novo mudou; o restante veio da leitura de 10/12.
 
 Visão geral: [design-system-catalogo.md](./design-system-catalogo.md).  
 Contrato: [design-system-contrato.md](./design-system-contrato.md).  
@@ -147,7 +147,8 @@ Organizado por pasta de feature (`src/domain/<feature>/`). Abaixo: **componentes
 
 ### appearance (+ theme lib)
 
-Views: `AppearanceDialog`, `BackgroundStylePicker`, `CollectionGrid`, `CollectionPreview`, `ContrastNotice`, `PresetRow`, `ProfileLookDialog`, `ProfileThemeScope`, `PurchasedThemes`, `RangeField`, `ThemePreview`, `ThemeSellDialog`.  
+Views: `AppearanceDialog`, `BackgroundStylePicker`, `CollectionGrid`, `CollectionPreview`, `ContrastNotice`, `PresetRow`, `ProfileIdentitySection`, `ProfileLookDialog`, `ProfileThemeScope`, `PurchasedThemes`, `RangeField`, `ThemePreview`, `ThemeSellDialog`.  
+- `ProfileIdentitySection`: nome, estilo do nome e, se houver callback, cor da tag de contribuidor.
 Helpers: `THEME_COLLECTIONS`, `THEME_PRESETS`, `buildThemeCss` / `buildThemeTokens` / `clampThemeSettings`, `buildCollectionCss`, `buildProfileCss`, `themeCollectionById`, utilitários de cor/contraste, fontes de nome de perfil, `EMPTY_PROFILE_LOOK`, `hasProfileLook`, …
 
 ### auth / avatar / badges / name
@@ -164,6 +165,7 @@ Helpers: `THEME_COLLECTIONS`, `THEME_PRESETS`, `buildThemeCss` / `buildThemeToke
 - **pwa:** `InstallPwaBanner`
 - **notices:** `NoticeModal`, `extractNoticeTheme`, `readableTextOn`, `NOTICE_THEME_PROPERTIES`
 - **notifications:** `NotificationsPanel`, `NotificationsPopover`, `NotificationItem`, `ConnectionRequestItem`, `NotificationPreferences`, `notificationMeta`  
+  - `NotificationsPanel` (0.52.2): carregar mais usa `hasMoreByTab`. A prop `hasMore` saiu. Sem `hasMoreByTab` a página completa não mostra o botão. `onLoadMore` recebe a aba.
   - `NotificationPreferences` pode mostrar inscrição em projetos comunitários via `communityProjects` / `onCommunityProjectsChange` / `communityProjectsPending` (opcional; omitir esconde a seção)
 
 ### post (feed / composer / mídia / reações)
@@ -182,6 +184,7 @@ Notas de contrato (README):
 
 - `MessageBubble`: `onReplyQuoteClick?`; `id="message-{id}"` quando há `message.id`.
 - `ConversationThread`: auto-scroll no `newestMessageId`; `suppressAutoScroll`; `messagesScrollRef`.
+- `E2eSetupBanner`: `onResetEncryptionPassword?` redefine a senha que protege as mensagens num aparelho que já tem o par de chaves. Sem essa prop, quem esqueceu a senha antiga não tem caminho no formulário.
 
 ### profile / portfolio / portfolio-explore
 
@@ -206,16 +209,16 @@ Notas de contrato (README):
 
 ### games / cosmetics / wallet / streak / wrapped / wellbeing
 
-- **games:** diários (`DailyBlocks`, `DailyMaze`, `DailyWord`, `DailyGamesPanel`, `DailyRanking`), `GameDetail`, `GamePlayer`, `GameEditorDialog`, `GameCommentsSection`, `GameReviewsSection`, `GameAnalyticsCard`, `TodayGamesCard`, `GameIcon`, constantes/protocolo do player
+- **games:** diários (`DailyBlocks`, `DailyMaze`, `DailyWord`, `DailyGamesPanel`, `DailyRanking`), `GameDetail`, `GamePlayer`, `GameEditorDialog`, `GameCommentsSection`, `GameReviewsSection`, `GameAnalyticsCard`, `TodayGamesCard`, `GameIcon`, constantes/protocolo do player (`spendReply`, `GameSpendRequest`, `GameSpendResult`)
 - **cosmetics:** `CosmeticShop`, `CosmeticItemArt`, `ProfileCard`, `ProfileMiniCard`, `Nameplate`, `OfficialBanner`, `ProfileEffect`, `LookScene`, `cardTheme`, SACI (`SaciHalloweenDuel`, `HiddenSaci`, …)
 - **wallet (0.49.3+):** `FrameShop` + economia — `EconomySummaryCard`, `EconomyRewardsList`, `EconomyTitlesList`, `TransferFeePreview`, `AdminEconomyPanel` (tipos em `src/types/domain/wallet/*` e messages `WalletEconomyMessages`)
 - **streak:** `StreakCard`, `streakWeek`
 - **wrapped:** `WrappedExperience`, `WrappedSection`, `WrappedStat`
 - **wellbeing:** `HealthyUsageDialog`, `HealthyUsageReminder`, `NightRestReminder`
 
-### KofScript / html-frame (patterns, 0.49.x)
+### KofScript / html-frame (patterns)
 
-Não é feature `domain`: vive em `src/patterns/html-frame/kof/` (`KofHtmlFrame`, protocolo/ponte, runtime ESM). Assets publicados via entrypoints `@rede-enois/design-system/kof/*`. Doc de produto no DS: `docs/kofscript-paginas.md`. O front tem container `src/components/post/kof-html-frame.tsx` e pode servir `public/kof/kof-runtime.mjs` na origem do app.
+Não é feature `domain`: vive em `src/patterns/html-frame/kof/` (`KofHtmlFrame`, protocolo/ponte, runtime ESM). Assets publicados via entrypoints `@rede-enois/design-system/kof/*`. O build monta `kof/` na raiz do pacote e `dist/kof/`. Doc de produto no DS: `docs/kofscript-paginas.md`. O front tem container `src/components/post/kof-html-frame.tsx` e serve `/kof/*` na origem do app (runtime, `pacote.json` e `kof-sandbox.html`). O tema do quadro acompanha o tema do app. Scripts do autor podem usar o namespace `ui` para o DOM da própria página.
 
 ### espaços sociais (colagem, coleções, murais, feeds temáticos)
 
@@ -244,7 +247,7 @@ Não é feature `domain`: vive em `src/patterns/html-frame/kof/` (`KofHtmlFrame`
 - **developers:** `DeveloperOriginsSection`
 - **study-pairs:** `StudyPairsView`, `StudyPairProposals`
 - **roleplay:** `RoleplayDirectory`, `RoleplayCampaignPage`, painéis chat/dice/sheet/tables/world, `CreateCampaignDialog`, …
-- **moderation:** `SanctionsView`, `ModeratorWorkspace`, seções (appeals, disputes, monitoring, panic, reports, tickets, …), `AdminEntityPanel`, …
+- **moderation:** `SanctionsView`, `ModeratorWorkspace`, seções (appeals, disputes, monitoring, panic, reports, tickets, …), `AdminEntityPanel`, tipo `DisputeInvestigation`, …
 - **security:** `GitHubLinkCard`, `IdentitySection`, `IdentityVerificationSection`, `LinkedinContactsSection`, `LinkedinImportSection`, `resolveIdentityReleaseView`
 - **emotes:** `FigurinhaComunidadeCatalogo`, `FigurinhaComunidadeEnvio`, `FigurinhaComunidadeGrid`/`Card`/`Row`/`Pagination`, `EmotePickerDialogView`, `EmotePickerTriggerButton`, `EmotePickerIcon`, `EmoteActionDialogView`, `EmoteCell`, `ComposerStickerSuggestions`, `EMOTE_ACTION_MOTIVO_MINIMO`
 
